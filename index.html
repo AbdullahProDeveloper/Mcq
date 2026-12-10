@@ -2,16 +2,28 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>প্রফেশনাল MCQ প্ল্যাটফর্ম</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>প্রিমিয়াম MCQ প্ল্যাটফর্ম</title>
     
     <!-- বাংলা ফন্ট -->
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         /* =========================================
-           গ্লোবাল স্টাইল ও রিসেট
+           ১. গ্লোবাল ভেরিয়েবল ও রিসেট
            ========================================= */
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -21,53 +33,93 @@
         }
 
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.15) 0px, transparent 50%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center;
             padding: 20px;
-            color: #333;
-        }
-
-        .app-container {
-            background: #ffffff;
-            width: 100%;
-            max-width: 800px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
+            color: var(--text-main);
+            overflow-x: hidden;
         }
 
         /* =========================================
-           হেডার ও সার্চ ইঞ্জিন
+           ২. মেইন কন্টেইনার (গ্লাস ইফেক্ট)
            ========================================= */
-        .app-header {
-            background: #1e293b;
-            color: #fff;
-            padding: 20px;
+        .app-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================
+           ৩. হেডার, সার্চ ও অ্যাডভান্সড ড্যাশবোর্ড
+           ========================================= */
+        .app-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(15, 23, 42, 0.4);
         }
 
         .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 15px;
         }
 
         .app-header h1 {
             font-size: 22px;
-            font-weight: 600;
+            font-weight: 700;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
+        .reset-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .reset-btn:hover {
+            background: var(--danger);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        /* সার্চ বার */
         .search-container {
             display: flex;
             gap: 10px;
-            width: 100%;
         }
 
         .search-box {
@@ -77,62 +129,115 @@
 
         .search-box input {
             width: 100%;
-            padding: 12px 15px 12px 40px;
-            border-radius: 8px;
-            border: none;
-            outline: none;
+            padding: 14px 16px 14px 45px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-main);
             font-size: 15px;
-            background: rgba(255, 255, 255, 0.9);
-            color: #333;
+            outline: none;
+            transition: all 0.3s;
         }
 
-        .search-box::before {
-            content: '🔍';
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-icon {
             position: absolute;
-            left: 12px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 16px;
+            color: var(--text-muted);
+            font-size: 18px;
         }
 
         .jump-btn {
-            background: #3b82f6;
+            background: var(--primary);
             color: white;
             border: none;
-            padding: 0 20px;
-            border-radius: 8px;
+            padding: 0 24px;
+            border-radius: 12px;
             cursor: pointer;
-            font-size: 15px;
-            font-weight: 500;
-            transition: background 0.3s;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
         }
 
         .jump-btn:hover {
-            background: #2563eb;
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
         }
 
+        /* লাইভ স্ট্যাটস (সঠিক, ভুল, স্কোর) */
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .stat-correct span { color: var(--success); }
+        .stat-wrong span { color: var(--danger); }
+        .stat-score span { color: #fbbf24; }
+
         /* =========================================
-           প্রোগ্রেস বার
+           ৪. প্রোগ্রেস বার
            ========================================= */
         .progress-wrapper {
             width: 100%;
-            background: #e2e8f0;
-            height: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            height: 6px;
         }
 
         .progress-bar {
             height: 100%;
-            background: #10b981;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
             width: 0%;
-            transition: width 0.3s ease;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 0 3px 3px 0;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
         }
 
         /* =========================================
-           কুইজ এরিয়া
+           ৫. কুইজ কন্টেন্ট ও অ্যানিমেশন
            ========================================= */
         .quiz-area {
-            padding: 30px 20px;
+            padding: 30px;
             flex: 1;
+            position: relative;
+        }
+
+        .slide-in {
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
         .question-meta {
@@ -140,14 +245,14 @@
             justify-content: space-between;
             margin-bottom: 15px;
             font-size: 14px;
-            color: #64748b;
+            color: var(--text-muted);
             font-weight: 500;
         }
 
         .question-text {
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 600;
-            color: #1e293b;
+            color: var(--text-main);
             margin-bottom: 25px;
             line-height: 1.6;
         }
@@ -160,57 +265,89 @@
         }
 
         .option {
-            background: #f8fafc;
-            border: 2px solid #e2e8f0;
-            padding: 15px 20px;
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--border-color);
+            padding: 16px 20px;
+            border-radius: 14px;
             cursor: pointer;
             font-size: 16px;
-            color: #334155;
-            transition: all 0.2s ease;
+            color: var(--text-main);
+            transition: all 0.25s ease;
             display: flex;
             align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: transparent;
+            transition: all 0.3s;
         }
 
         .option:hover:not(.disabled) {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .option:hover:not(.disabled)::before {
+            background: var(--primary);
         }
 
         /* সঠিক ও ভুল উত্তরের রঙ */
         .option.correct {
-            background: #dcfce7;
-            border-color: #22c55e;
-            color: #166534;
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--success);
+            color: #a7f3d0;
+            animation: pulseCorrect 0.5s;
         }
 
         .option.wrong {
-            background: #fee2e2;
-            border-color: #ef4444;
-            color: #991b1b;
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--danger);
+            color: #fca5a5;
+            animation: shake 0.4s;
         }
 
         .option.disabled {
             cursor: not-allowed;
-            opacity: 0.9;
+        }
+
+        /* অ্যানিমেশন কিফ্রেম */
+        @keyframes pulseCorrect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
         }
 
         /* =========================================
-           নেভিগেশন বাটন (আগের ও পরের)
+           ৬. নেভিগেশন বাটন
            ========================================= */
         .navigation-actions {
             display: flex;
             justify-content: space-between;
-            padding: 20px;
-            background: #f8fafc;
-            border-top: 1px solid #e2e8f0;
+            padding: 20px 30px;
+            background: rgba(15, 23, 42, 0.4);
+            border-top: 1px solid var(--border-color);
         }
 
         .nav-btn {
-            padding: 12px 25px;
+            padding: 12px 24px;
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
@@ -221,43 +358,113 @@
         }
 
         .nav-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
+            transform: none !important;
         }
 
         .btn-prev {
-            background: #e2e8f0;
-            color: #475569;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
         }
 
         .btn-prev:hover:not(:disabled) {
-            background: #cbd5e1;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
         }
 
         .btn-next {
-            background: #1e293b;
+            background: var(--primary);
             color: white;
         }
 
         .btn-next:hover:not(:disabled) {
-            background: #0f172a;
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
         }
 
         /* =========================================
-           মোবাইল রেসপন্সিভ ডিজাইন
+           ৭. টোস্ট নোটিফিকেশন (সঠিক/ভুল দেখানোর জন্য)
+           ========================================= */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+            width: 90%;
+            max-width: 400px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            padding: 16px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transform: translateY(-100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .toast-msg {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .toast.correct { border-left: 4px solid var(--success); }
+        .toast.correct .toast-title { color: var(--success); }
+        
+        .toast.wrong { border-left: 4px solid var(--danger); }
+        .toast.wrong .toast-title { color: var(--danger); }
+
+        /* =========================================
+           ৮. মোবাইল রেসপন্সিভ ডিজাইন
            ========================================= */
         @media (max-width: 600px) {
             body {
                 padding: 0;
-                background: #fff;
+                align-items: flex-start;
             }
             .app-container {
                 border-radius: 0;
                 min-height: 100vh;
-                box-shadow: none;
+                border: none;
             }
             .app-header {
-                padding: 15px;
+                padding: 20px 15px;
             }
             .header-top h1 {
                 font-size: 18px;
@@ -266,7 +473,18 @@
                 flex-direction: column;
             }
             .jump-btn {
-                padding: 10px;
+                padding: 12px;
+            }
+            .stats-bar {
+                flex-wrap: wrap;
+            }
+            .stat-item {
+                flex: 1 1 30%;
+                padding: 8px;
+                font-size: 12px;
+            }
+            .stat-item span {
+                font-size: 16px;
             }
             .quiz-area {
                 padding: 20px 15px;
@@ -275,32 +493,47 @@
                 font-size: 18px;
             }
             .option {
-                padding: 12px 15px;
+                padding: 14px 16px;
                 font-size: 15px;
             }
             .navigation-actions {
                 padding: 15px;
             }
             .nav-btn {
-                padding: 10px 20px;
-                font-size: 15px;
+                padding: 12px 18px;
+                font-size: 14px;
             }
         }
     </style>
 </head>
 <body>
 
+    <!-- টোস্ট নোটিফিকেশন কন্টেইনার -->
+    <div class="toast-container" id="toastContainer"></div>
+
     <div class="app-container">
-        <!-- হেডার এবং সার্চ ইঞ্জিন -->
+        <!-- হেডার, সার্চ ও ড্যাশবোর্ড -->
         <header class="app-header">
             <div class="header-top">
-                <h1>প্রফেশনাল MCQ প্ল্যাটফর্ম</h1>
+                <h1>প্রিমিয়াম MCQ</h1>
+                <button class="reset-btn" onclick="resetAll()">
+                    <span>⟲</span> রিসেট
+                </button>
             </div>
+            
             <div class="search-container">
                 <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="প্রশ্ন লিখে খুঁজুন...">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="প্রশ্ন বা নাম্বার লিখে খুঁজুন...">
                 </div>
-                <button class="jump-btn" onclick="jumpToQuestion()">Go</button>
+                <button class="jump-btn" onclick="jumpToQuestion()">খুঁজুন</button>
+            </div>
+
+            <!-- লাইভ স্ট্যাটস -->
+            <div class="stats-bar">
+                <div class="stat-item stat-correct">সঠিক <span id="liveCorrect">০</span></div>
+                <div class="stat-item stat-wrong">ভুল <span id="liveWrong">০</span></div>
+                <div class="stat-item stat-score">স্কোর <span id="liveScore">০</span></div>
             </div>
         </header>
 
@@ -309,29 +542,27 @@
             <div class="progress-bar" id="progressBar"></div>
         </div>
 
-        <!-- কুইজ কন্টেন্ট এরিয়া -->
+        <!-- কুইজ কন্টেন্ট -->
         <main class="quiz-area" id="quizArea">
             <div class="question-meta">
                 <span id="questionCounter">প্রশ্ন ১ / ১০</span>
-                <span id="scoreCounter">স্কোর: ০</span>
             </div>
             <h2 class="question-text" id="questionText">প্রশ্ন লোড হচ্ছে...</h2>
             <div class="options-container" id="optionsContainer">
-                <!-- অপশনগুলো জাভাস্ক্রিপ্ট দিয়ে আসবে -->
+                <!-- অপশন এখানে আসবে -->
             </div>
         </main>
 
         <!-- নেভিগেশন বাটন -->
         <div class="navigation-actions">
-            <button class="nav-btn btn-prev" id="prevBtn" onclick="prevQuestion()">➔ পূর্ববর্তী</button>
-            <button class="nav-btn btn-next" id="nextBtn" onclick="nextQuestion()">পরবর্তী ➔</button>
+            <button class="nav-btn btn-prev" id="prevBtn" onclick="prevQuestion()">← পূর্ববর্তী</button>
+            <button class="nav-btn btn-next" id="nextBtn" onclick="nextQuestion()">পরবর্তী →</button>
         </div>
     </div>
 
     <script>
         /* =========================================
            প্রশ্নের ডেটাবেস (এখানে আপনার প্রশ্নগুলো যোগ করুন)
-           ফরম্যাট: { question: "প্রশ্ন", options: ["ক", "খ", "গ", "ঘ"], correctAnswer: ইনডেক্স (০ থেকে শুরু) }
            ========================================= */
         const questionsDB = [
             {
@@ -358,87 +589,169 @@
                 question: "৫. 'নিরপরাধ' শব্দের সন্ধি বিচ্ছেদ কী?",
                 options: ["ক) নির + পরাধ", "খ) নির + অপরাধ", "গ) নিঃ + পরাধ", "ঘ) নির + পরাধ"],
                 correctAnswer: 1
-            },
-            // --- এখানে আরো প্রশ্ন যোগ করুন ---
+            }
         ];
 
         /* =========================================
            গ্লোবাল ভেরিয়েবল ও স্টেট
            ========================================= */
         let currentQuestionIndex = 0;
-        let userAnswers = {}; // ইউজারের দেওয়া উত্তরগুলো মনে রাখার জন্য
-        let score = 0;
+        let userAnswers = {}; // ইউজারের উত্তর সেভ করার জন্য
+        let audioCtx = null; // সাউন্ডের জন্য
 
-        // DOM এলিমেন্টগুলো
+        // DOM এলিমেন্ট
         const questionText = document.getElementById('questionText');
         const optionsContainer = document.getElementById('optionsContainer');
         const questionCounter = document.getElementById('questionCounter');
-        const scoreCounter = document.getElementById('scoreCounter');
         const progressBar = document.getElementById('progressBar');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
+        const quizArea = document.getElementById('quizArea');
+        const toastContainer = document.getElementById('toastContainer');
+
+        // লাইভ স্ট্যাটস এলিমেন্ট
+        const liveCorrect = document.getElementById('liveCorrect');
+        const liveWrong = document.getElementById('liveWrong');
+        const liveScore = document.getElementById('liveScore');
 
         /* =========================================
-           লোকাল স্টোরেজ থেকে ডেটা লোড করা (অটো সেভ)
+           সাউন্ড জেনারেটর (Web Audio API - কোনো ফাইল লাগবে না)
+           ========================================= */
+        function playSound(type) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            if (type === 'correct') {
+                // মিষ্টি টিং সাউন্ড
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); // A5
+                oscillator.frequency.exponentialRampToValueAtTime(1760, audioCtx.currentTime + 0.1); // A6
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'wrong') {
+                // বাজার সাউন্ড
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(150, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.2);
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        /* =========================================
+           টোস্ট নোটিফিকেশন দেখানো
+           ========================================= */
+        function showToast(title, message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'correct' ? '✅' : '❌';
+            
+            toast.innerHTML = `
+                <div class="toast-icon">${icon}</div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-msg">${message}</div>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // অ্যানিমেশন ট্রিগার
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // ৩ সেকেন্ড পর রিমুভ
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        /* =========================================
+           লোকাল স্টোরেজ ম্যানেজমেন্ট
            ========================================= */
         function loadSavedState() {
-            const savedIndex = localStorage.getItem('mcq_current_index');
-            const savedAnswers = localStorage.getItem('mcq_user_answers');
+            const savedIndex = localStorage.getItem('mcq_current_index_v2');
+            const savedAnswers = localStorage.getItem('mcq_user_answers_v2');
             
             if (savedIndex !== null) {
                 currentQuestionIndex = parseInt(savedIndex);
-                // ইনডেক্স যেন আউট অফ বাউন্ড না হয়
-                if(currentQuestionIndex >= questionsDB.length) currentQuestionIndex = 0;
+                if(currentQuestionIndex >= questionsDB.length || isNaN(currentQuestionIndex)) currentQuestionIndex = 0;
             }
-            
             if (savedAnswers !== null) {
-                userAnswers = JSON.parse(savedAnswers);
-                calculateScore(); // স্কোর পুনরায় হিসাব করা
+                try {
+                    userAnswers = JSON.parse(savedAnswers);
+                } catch(e) { userAnswers = {}; }
             }
         }
 
-        /* =========================================
-           ডেটা লোকাল স্টোরেজে সেভ করা
-           ========================================= */
         function saveState() {
-            localStorage.setItem('mcq_current_index', currentQuestionIndex);
-            localStorage.setItem('mcq_user_answers', JSON.stringify(userAnswers));
+            localStorage.setItem('mcq_current_index_v2', currentQuestionIndex);
+            localStorage.setItem('mcq_user_answers_v2', JSON.stringify(userAnswers));
         }
 
         /* =========================================
-           স্কোর হিসাব করা
+           স্ট্যাটস আপডেট (সঠিক, ভুল, স্কোর)
            ========================================= */
-        function calculateScore() {
-            score = 0;
+        function updateStats() {
+            let correct = 0;
+            let wrong = 0;
+            
             for (const [index, answer] of Object.entries(userAnswers)) {
                 if (questionsDB[index].correctAnswer === answer) {
-                    score++;
+                    correct++;
+                } else {
+                    wrong++;
                 }
             }
-            scoreCounter.innerText = `স্কোর: ${score}`;
+            
+            // বাংলা সংখ্যায় রূপান্তর
+            const toBn = (num) => num.toString().replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+            
+            liveCorrect.innerText = toBn(correct);
+            liveWrong.innerText = toBn(wrong);
+            liveScore.innerText = toBn(correct); // স্কোর = সঠিক সংখ্যা
         }
 
         /* =========================================
-           প্রশ্ন লোড করার মূল ফাংশন
+           প্রশ্ন লোড
            ========================================= */
         function loadQuestion() {
             const currentQuestion = questionsDB[currentQuestionIndex];
             
+            // প্রশ্ন পরিবর্তনের অ্যানিমেশন ক্লাস রিসেট
+            quizArea.classList.remove('slide-in');
+            void quizArea.offsetWidth; // রিফ্লো (অ্যানিমেশন রিসেট)
+            quizArea.classList.add('slide-in');
+            
             // মেটা আপডেট
-            questionCounter.innerText = `প্রশ্ন ${currentQuestionIndex + 1} / ${questionsDB.length}`;
+            const toBn = (num) => num.toString().replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+            questionCounter.innerText = `প্রশ্ন ${toBn(currentQuestionIndex + 1)} / ${toBn(questionsDB.length)}`;
             
             // প্রশ্ন আপডেট
             questionText.innerText = currentQuestion.question;
             
-            // অপশনগুলো রেন্ডার করা
+            // অপশন রেন্ডার
             optionsContainer.innerHTML = '';
             currentQuestion.options.forEach((option, index) => {
                 const div = document.createElement('div');
                 div.classList.add('option');
                 div.innerText = option;
                 
-                // যদি আগে উত্তর দেওয়া হয়ে থাকে, সেটা দেখানো
                 if (userAnswers[currentQuestionIndex] !== undefined) {
+                    // আগের উত্তর থাকলে স্টেট দেখানো
                     div.classList.add('disabled');
                     if (index === currentQuestion.correctAnswer) {
                         div.classList.add('correct');
@@ -446,7 +759,6 @@
                         div.classList.add('wrong');
                     }
                 } else {
-                    // উত্তর না দিয়ে থাকলে ক্লিক ইভেন্ট যোগ করা
                     div.onclick = () => selectOption(index);
                 }
                 
@@ -457,44 +769,54 @@
             const progress = ((currentQuestionIndex + 1) / questionsDB.length) * 100;
             progressBar.style.width = `${progress}%`;
 
-            // বাটনগুলোর স্টেট আপডেট
+            // বাটন স্টেট
             prevBtn.disabled = currentQuestionIndex === 0;
             nextBtn.disabled = currentQuestionIndex === questionsDB.length - 1;
-            nextBtn.innerText = currentQuestionIndex === questionsDB.length - 1 ? "শেষ" : "পরবর্তী ➔";
+            nextBtn.innerText = currentQuestionIndex === questionsDB.length - 1 ? "শেষ" : "পরবর্তী →";
             
-            // সেভ করা
+            updateStats();
             saveState();
         }
 
         /* =========================================
-           উত্তর সিলেক্ট করার ফাংশন
+           উত্তর সিলেক্ট
            ========================================= */
         function selectOption(selectedIndex) {
-            // ইউজারের উত্তর সেভ করা
+            const currentQ = questionsDB[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentQ.correctAnswer;
+            
+            // উত্তর সেভ
             userAnswers[currentQuestionIndex] = selectedIndex;
             
-            // অপশনগুলো ডিজেবল করা
+            // অপশন স্টেট আপডেট
             const allOptions = document.querySelectorAll('.option');
             allOptions.forEach((opt, idx) => {
                 opt.classList.add('disabled');
-                opt.onclick = null; // ক্লিক ইভেন্ট সরানো
+                opt.onclick = null;
                 
-                if (idx === questionsDB[currentQuestionIndex].correctAnswer) {
+                if (idx === currentQ.correctAnswer) {
                     opt.classList.add('correct');
-                } else if (idx === selectedIndex) {
+                } else if (idx === selectedIndex && !isCorrect) {
                     opt.classList.add('wrong');
                 }
             });
 
-            // স্কোর আপডেট
-            calculateScore();
-            
-            // স্টেট সেভ করা
+            // সাউন্ড এবং নোটিফিকেশন
+            if (isCorrect) {
+                playSound('correct');
+                showToast('সঠিক উত্তর!', 'অভিনন্দন, আপনি সঠিক উত্তর দিয়েছেন।', 'correct');
+            } else {
+                playSound('wrong');
+                const correctOptionText = currentQ.options[currentQ.correctAnswer];
+                showToast('ভুল উত্তর!', `সঠিক উত্তরটি হলো: ${correctOptionText}`, 'wrong');
+            }
+
+            updateStats();
             saveState();
         }
 
         /* =========================================
-           নেভিগেশন ফাংশন (আগের ও পরের)
+           নেভিগেশন
            ========================================= */
         function prevQuestion() {
             if (currentQuestionIndex > 0) {
@@ -511,27 +833,30 @@
         }
 
         /* =========================================
-           সার্চ এবং জাম্প (নির্দিষ্ট প্রশ্নে যাওয়া)
+           সার্চ এবং জাম্প
            ========================================= */
         function jumpToQuestion() {
             const inputVal = document.getElementById('searchInput').value.trim();
             if (!inputVal) return;
 
-            // ১. নাম্বার দিয়ে খোঁজা (যদি শুধু সংখ্যা ইনপুট দেওয়া হয়)
-            if (/^\d+$/.test(inputVal)) {
-                const qNum = parseInt(inputVal) - 1; // ইনডেক্স ০ থেকে শুরু
+            // নাম্বার দিয়ে সার্চ (ইংরেজি বা বাংলা সংখ্যা)
+            const bnToEn = (str) => str.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+            const numStr = bnToEn(inputVal);
+            
+            if (/^\d+$/.test(numStr)) {
+                const qNum = parseInt(numStr) - 1;
                 if (qNum >= 0 && qNum < questionsDB.length) {
                     currentQuestionIndex = qNum;
                     loadQuestion();
-                    document.getElementById('searchInput').value = ''; // ইনপুট খালি করা
+                    document.getElementById('searchInput').value = '';
                     return;
                 } else {
-                    alert("দুঃখিত, এই নাম্বারের কোনো প্রশ্ন নেই!");
+                    showToast('খুঁজে পাওয়া যায়নি', 'এই নাম্বারের কোনো প্রশ্ন নেই!', 'wrong');
                     return;
                 }
             }
 
-            // ২. টেক্সট দিয়ে খোঁজা (প্রশ্নের ভেতরে বা অপশনের ভেতরে)
+            // টেক্সট দিয়ে সার্চ
             const searchTerm = inputVal.toLowerCase();
             const foundIndex = questionsDB.findIndex(q => 
                 q.question.toLowerCase().includes(searchTerm) || 
@@ -541,28 +866,38 @@
             if (foundIndex !== -1) {
                 currentQuestionIndex = foundIndex;
                 loadQuestion();
-                document.getElementById('searchInput').value = ''; // ইনপুট খালি করা
+                document.getElementById('searchInput').value = '';
             } else {
-                alert("দুঃখিত, এই প্রশ্নটি খুঁজে পাওয়া যায়নি!");
+                showToast('খুঁজে পাওয়া যায়নি', 'এই প্রশ্নটি খুঁজে পাওয়া যায়নি!', 'wrong');
             }
         }
 
-        // এন্টার প্রেস করলেও সার্চ কাজ করবে
         document.getElementById('searchInput').addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') {
-                jumpToQuestion();
-            }
+            if (e.key === 'Enter') jumpToQuestion();
         });
 
         /* =========================================
-           অ্যাপ ইনিশিয়ালাইজ করা
+           রিসেট ফাংশন
            ========================================= */
-        function init() {
-            loadSavedState(); // আগের স্টেট লোড করা
-            loadQuestion();   // প্রশ্ন লোড করা
+        function resetAll() {
+            if (confirm('আপনি কি নিশ্চিত? আপনার সব উত্তর ও অগ্রগতি মুছে যাবে এবং শুরু থেকে শুরু হবে।')) {
+                localStorage.removeItem('mcq_current_index_v2');
+                localStorage.removeItem('mcq_user_answers_v2');
+                currentQuestionIndex = 0;
+                userAnswers = {};
+                loadQuestion();
+                showToast('রিসেট সম্পন্ন', 'সব ডেটা মুছে ফেলা হয়েছে। নতুন করে শুরু করুন।', 'correct');
+            }
         }
 
-        // অ্যাপ চালু করা
+        /* =========================================
+           অ্যাপ ইনিশিয়ালাইজ
+           ========================================= */
+        function init() {
+            loadSavedState();
+            loadQuestion();
+        }
+
         init();
     </script>
 </body>
