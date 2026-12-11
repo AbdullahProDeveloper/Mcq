@@ -2,83 +2,102 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0b0f1a">
     <meta name="description" content="প্রিমিয়াম MCQ প্ল্যাটফর্ম - আপনার জ্ঞান যাচাই করুন">
     <title>প্রিমিয়াম MCQ | আল্টিমেট প্ল্যাটফর্ম</title>
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Premium%20MCQ%22%2C%22short_name%22%3A%22MCQ%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f1a%22%2C%22theme_color%22%3A%22%236d5dfc%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%252064%252064%2527%253E%253Crect%2520width%253D%252764%2527%2520height%253D%252764%2527%2520rx%253D%252714%2527%2520fill%253D%2527%25236d5dfc%2527%252F%253E%253Ctext%2520x%253D%252732%2527%2520y%253D%252744%2527%2520font-size%253D%252736%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527white%2527%253EM%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%2264x64%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
     
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Premium MCQ","short_name":"MCQ","start_url":".","display":"standalone","background_color":"#0b0f1a","theme_color":"#6d5dfc","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%236d5dfc%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27white%27%3EM%3C/text%3E%3C/svg%3E","sizes":"64x64","type":"image/svg+xml"}]}'>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
     
     <style>
-        /* =========================================
-           ১. গ্লোবাল ভেরিয়েবল
-           ========================================= */
+        /* =============================================
+           CSS VARIABLES & RESET
+           ============================================= */
         :root {
             --primary: #6d5dfc;
             --primary-hover: #5a4ae3;
-            --primary-glow: rgba(109, 93, 252, 0.3);
+            --primary-glow: rgba(109, 93, 252, 0.35);
+            --primary-soft: rgba(109, 93, 252, 0.12);
             --bg-color: #0b0f1a;
-            --bg-gradient-1: rgba(109, 93, 252, 0.12);
-            --bg-gradient-2: rgba(16, 185, 129, 0.08);
-            --bg-gradient-3: rgba(239, 68, 68, 0.03);
-            --card-bg: rgba(18, 26, 40, 0.82);
-            --card-border: rgba(255, 255, 255, 0.06);
+            --bg-elevated: #121a28;
+            --card-bg: rgba(18, 26, 40, 0.92);
+            --card-border: rgba(255, 255, 255, 0.07);
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
             --success: #10b981;
-            --success-glow: rgba(16, 185, 129, 0.25);
+            --success-glow: rgba(16, 185, 129, 0.3);
+            --success-soft: rgba(16, 185, 129, 0.12);
             --danger: #ef4444;
-            --danger-glow: rgba(239, 68, 68, 0.25);
+            --danger-glow: rgba(239, 68, 68, 0.3);
+            --danger-soft: rgba(239, 68, 68, 0.12);
             --warning: #fbbf24;
+            --warning-soft: rgba(251, 191, 36, 0.12);
             --info: #3b82f6;
-            --glass: rgba(255, 255, 255, 0.03);
-            --glass-hover: rgba(255, 255, 255, 0.08);
-            --radius-lg: 24px;
+            --info-soft: rgba(59, 130, 246, 0.1);
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-hover: rgba(255, 255, 255, 0.09);
+            --radius-xl: 28px;
+            --radius-lg: 22px;
             --radius-md: 16px;
             --radius-sm: 12px;
             --radius-xs: 8px;
-            --shadow-soft: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.3);
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         [data-theme="light"] {
             --primary: #6366f1;
             --primary-hover: #4f46e5;
-            --primary-glow: rgba(99, 102, 241, 0.25);
-            --bg-color: #f1f5f9;
-            --bg-gradient-1: rgba(99, 102, 241, 0.1);
-            --bg-gradient-2: rgba(16, 185, 129, 0.08);
-            --bg-gradient-3: rgba(239, 68, 68, 0.03);
-            --card-bg: rgba(255, 255, 255, 0.88);
+            --primary-glow: rgba(99, 102, 241, 0.3);
+            --primary-soft: rgba(99, 102, 241, 0.1);
+            --bg-color: #f0f4f8;
+            --bg-elevated: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.95);
             --card-border: rgba(0, 0, 0, 0.08);
             --text-main: #0f172a;
             --text-muted: #64748b;
-            --glass: rgba(0, 0, 0, 0.02);
-            --glass-hover: rgba(0, 0, 0, 0.05);
-            --shadow-soft: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            --glass: rgba(0, 0, 0, 0.03);
+            --glass-hover: rgba(0, 0, 0, 0.06);
+            --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.18);
+            --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Hind Siliguri', sans-serif;
+            font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+            height: -webkit-fill-available;
+        }
 
         body {
             background-color: var(--bg-color);
             background-image: 
-                radial-gradient(ellipse at 10% 10%, var(--bg-gradient-1) 0%, transparent 50%),
-                radial-gradient(ellipse at 90% 90%, var(--bg-gradient-2) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, var(--bg-gradient-3) 0%, transparent 70%);
+                radial-gradient(ellipse at 15% 15%, var(--primary-soft) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(239, 68, 68, 0.02) 0%, transparent 70%);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -87,18 +106,19 @@
             overflow-x: hidden;
             position: relative;
             transition: background-color 0.4s ease, color 0.4s ease;
+            -webkit-user-select: none;
+            user-select: none;
         }
 
         body::before {
             content: '';
             position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 30% 30%, var(--bg-gradient-1), transparent 40%),
-                        radial-gradient(circle at 70% 70%, var(--bg-gradient-2), transparent 40%);
-            animation: bgFloat 20s ease-in-out infinite alternate;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: 
+                radial-gradient(circle at 30% 30%, var(--primary-soft), transparent 40%),
+                radial-gradient(circle at 70% 70%, rgba(16, 185, 129, 0.05), transparent 40%);
+            animation: bgFloat 25s ease-in-out infinite alternate;
             z-index: -1;
             pointer-events: none;
         }
@@ -108,124 +128,138 @@
             100% { transform: translate(2%, 2%) rotate(3deg); }
         }
 
-        /* =========================================
-           ২. মেইন কন্টেইনার
-           ========================================= */
+        /* =============================================
+           APP CONTAINER
+           ============================================= */
         .app-container {
             background: var(--card-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
             border: 1px solid var(--card-border);
             width: 100%;
-            max-width: 920px;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-soft), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            max-width: 960px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
             overflow: hidden;
             position: relative;
             display: flex;
             flex-direction: column;
-            animation: containerIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: containerIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
             transition: background 0.4s ease, border-color 0.4s ease;
+            max-height: calc(100vh - 40px);
+            max-height: calc(100dvh - 40px);
         }
 
         @keyframes containerIn {
-            from { opacity: 0; transform: translateY(30px) scale(0.98); }
+            from { opacity: 0; transform: translateY(30px) scale(0.97); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* =========================================
-           ৩. হেডার
-           ========================================= */
+        /* =============================================
+           HEADER
+           ============================================= */
         .app-header {
-            padding: 16px 22px;
+            padding: 18px 24px;
             border-bottom: 1px solid var(--card-border);
-            background: linear-gradient(135deg, rgba(109, 93, 252, 0.08), rgba(16, 185, 129, 0.05));
+            background: linear-gradient(135deg, var(--primary-soft), rgba(16, 185, 129, 0.04));
             position: relative;
-        }
-
-        [data-theme="light"] .app-header {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(16, 185, 129, 0.05));
+            flex-shrink: 0;
         }
 
         .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             flex-shrink: 0;
+            min-width: 0;
         }
 
         .logo-icon-wrap {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
             background: linear-gradient(135deg, var(--primary), #8b5cf6);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 15px var(--primary-glow);
+            box-shadow: 0 6px 20px var(--primary-glow);
+            flex-shrink: 0;
         }
 
-        .logo-icon-wrap i { font-size: 19px; color: white; }
+        .logo-icon-wrap i { font-size: 21px; color: white; }
 
-        .logo-text { display: flex; flex-direction: column; }
+        .logo-text { display: flex; flex-direction: column; min-width: 0; }
 
         .app-header h1 {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 700;
             background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
             letter-spacing: -0.5px;
             line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .app-header .tagline {
-            font-size: 10px;
+            font-size: 10.5px;
             color: var(--text-muted);
             font-weight: 500;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .header-actions { display: flex; align-items: center; gap: 6px; }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
 
-        /* XP ও লেভেল */
+        /* XP Badge */
         .xp-badge {
             display: flex;
             align-items: center;
-            gap: 5px;
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(245, 158, 11, 0.08));
-            border: 1px solid rgba(251, 191, 36, 0.25);
-            padding: 6px 11px;
-            border-radius: 20px;
+            gap: 6px;
+            background: var(--warning-soft);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 7px 13px;
+            border-radius: 22px;
             font-size: 12px;
             font-weight: 700;
             color: var(--warning);
             cursor: pointer;
             transition: var(--transition);
+            white-space: nowrap;
         }
 
-        .xp-badge:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(251, 191, 36, 0.25); }
+        .xp-badge:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(251, 191, 36, 0.3); }
         .xp-badge i { font-size: 11px; }
 
-        /* থ্রি-ডট মেনু */
+        /* Menu Button */
         .menu-wrapper { position: relative; }
 
         .menu-btn {
             background: var(--glass);
             border: 1px solid var(--card-border);
             color: var(--text-main);
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: var(--radius-sm);
             cursor: pointer;
-            font-size: 15px;
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -233,31 +267,35 @@
         }
 
         .menu-btn:hover { background: var(--glass-hover); transform: translateY(-2px); border-color: var(--primary); }
+        .menu-btn:active { transform: scale(0.95); }
 
+        /* Dropdown Menu */
         .dropdown-menu {
             position: absolute;
-            top: calc(100% + 8px);
+            top: calc(100% + 10px);
             right: 0;
-            min-width: 300px;
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            min-width: 310px;
+            max-width: calc(100vw - 40px);
+            background: var(--bg-elevated);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             border: 1px solid var(--card-border);
-            border-radius: var(--radius-md);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            padding: 10px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            padding: 12px;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-10px) scale(0.95);
-            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 100;
+            transform: translateY(-12px) scale(0.96);
+            transition: var(--transition-bounce);
+            z-index: 1000;
             max-height: 80vh;
             overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .dropdown-menu.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 
-        /* মেনুতে সার্চ */
+        /* Menu Search */
         .menu-search-box {
             display: flex;
             gap: 6px;
@@ -265,9 +303,11 @@
             padding: 0 2px;
         }
 
+        .menu-search-wrapper { flex: 1; position: relative; }
+
         .menu-search-box input {
-            flex: 1;
-            padding: 10px 12px 10px 36px;
+            width: 100%;
+            padding: 11px 12px 11px 38px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--card-border);
             background: var(--glass);
@@ -284,11 +324,9 @@
 
         .menu-search-box input::placeholder { color: var(--text-muted); }
 
-        .menu-search-wrapper { flex: 1; position: relative; }
-
         .menu-search-icon {
             position: absolute;
-            left: 12px;
+            left: 13px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
@@ -300,7 +338,7 @@
             background: linear-gradient(135deg, var(--primary), #8b5cf6);
             border: none;
             color: white;
-            padding: 0 12px;
+            padding: 0 14px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             font-size: 12px;
@@ -311,7 +349,7 @@
             justify-content: center;
         }
 
-        .menu-search-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px var(--primary-glow); }
+        .menu-search-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 15px var(--primary-glow); }
 
         .menu-section-title {
             font-size: 10px;
@@ -319,7 +357,7 @@
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            padding: 8px 10px 4px;
+            padding: 10px 10px 6px;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -329,7 +367,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 10px 12px;
+            padding: 11px 12px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             font-size: 13px;
@@ -343,28 +381,28 @@
             font-family: inherit;
         }
 
-        .menu-item:hover { background: var(--glass-hover); transform: translateX(3px); }
+        .menu-item:hover { background: var(--glass-hover); transform: translateX(4px); }
         .menu-item i { width: 18px; color: var(--primary); font-size: 13px; text-align: center; }
         .menu-item.danger i { color: var(--danger); }
         .menu-item.danger { color: var(--danger); }
-        .menu-divider { height: 1px; background: var(--card-border); margin: 5px 4px; }
+        .menu-divider { height: 1px; background: var(--card-border); margin: 6px 4px; }
 
         .menu-item .kbd-badge {
             margin-left: auto;
             font-size: 10px;
             color: var(--text-muted);
             background: var(--glass);
-            padding: 1px 6px;
-            border-radius: 4px;
+            padding: 2px 7px;
+            border-radius: 5px;
             font-family: monospace;
         }
 
-        /* ক্যাটাগরি */
+        /* Category Item */
         .category-item {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 9px 12px;
+            gap: 11px;
+            padding: 10px 12px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             font-size: 13px;
@@ -379,50 +417,59 @@
         }
 
         .category-item:hover { background: var(--glass-hover); transform: translateX(3px); }
-        .category-item.active { background: rgba(109, 93, 252, 0.12); border-color: var(--primary); }
+        .category-item.active { background: var(--primary-soft); border-color: var(--primary); }
 
         .category-item .cat-icon {
-            width: 26px;
-            height: 26px;
-            border-radius: 7px;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 11px;
+            font-size: 12px;
             color: white;
             flex-shrink: 0;
         }
 
-        .category-item .cat-info { flex: 1; display: flex; flex-direction: column; gap: 0; }
-        .category-item .cat-name { font-size: 12px; font-weight: 600; color: var(--text-main); }
+        .category-item .cat-info { flex: 1; display: flex; flex-direction: column; gap: 0; min-width: 0; }
+        .category-item .cat-name { font-size: 12.5px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .category-item .cat-count { font-size: 10px; color: var(--text-muted); font-weight: 500; }
-        .category-item .cat-check { color: var(--success); font-size: 13px; opacity: 0; transition: var(--transition); }
+        .category-item .cat-check { color: var(--success); font-size: 13px; opacity: 0; transition: var(--transition); flex-shrink: 0; }
         .category-item.active .cat-check { opacity: 1; }
 
-        /* স্ট্যাটস */
-        .stats-bar { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+        /* =============================================
+           STATS BAR
+           ============================================= */
+        .stats-bar {
+            display: flex;
+            gap: 7px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
 
         .stat-item {
             flex: 1;
-            min-width: 58px;
+            min-width: 60px;
             background: var(--glass);
             border: 1px solid var(--card-border);
-            padding: 7px 4px;
+            padding: 8px 5px;
             border-radius: var(--radius-md);
             text-align: center;
             font-size: 10px;
             font-weight: 600;
             transition: var(--transition);
+            color: var(--text-muted);
         }
 
         .stat-item:hover { border-color: var(--primary); transform: translateY(-2px); }
 
         .stat-item span {
             display: block;
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 700;
             margin-bottom: 0;
             letter-spacing: -0.5px;
+            color: var(--text-main);
         }
 
         .stat-correct span { color: var(--success); }
@@ -431,68 +478,85 @@
         .stat-streak span { color: #f97316; }
         .stat-item i { font-size: 9px; margin-right: 2px; opacity: 0.7; }
 
-        /* টাইমার */
+        /* Timer */
         .timer-display {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 3px;
+            gap: 4px;
             font-size: 10px;
             font-weight: 700;
             color: var(--text-main);
             background: var(--glass);
             border: 1px solid var(--card-border);
-            padding: 7px 4px;
+            padding: 8px 5px;
             border-radius: var(--radius-md);
             transition: var(--transition);
             flex: 1;
-            min-width: 58px;
+            min-width: 60px;
         }
 
         .timer-display i { color: var(--warning); font-size: 10px; }
-        .timer-display span { font-size: 15px; font-weight: 800; }
+        .timer-display span { font-size: 16px; font-weight: 800; color: var(--text-main); }
 
         .timer-display.warning {
-            background: rgba(251, 191, 36, 0.12);
+            background: var(--warning-soft);
             border-color: var(--warning);
             color: var(--warning);
             animation: timerPulse 1s infinite;
         }
+        .timer-display.warning span { color: var(--warning); }
 
         .timer-display.danger {
-            background: rgba(239, 68, 68, 0.15);
+            background: var(--danger-soft);
             border-color: var(--danger);
             color: var(--danger);
             animation: timerPulse 0.7s infinite;
         }
+        .timer-display.danger span { color: var(--danger); }
 
         @keyframes timerPulse {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
+            50% { transform: scale(1.04); }
         }
 
-        /* XP বার */
-        .xp-bar-wrapper { margin-top: 9px; display: flex; align-items: center; gap: 8px; }
-        .xp-bar-track { flex: 1; height: 5px; background: rgba(0, 0, 0, 0.3); border-radius: 3px; overflow: hidden; }
+        /* XP Bar */
+        .xp-bar-wrapper {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .xp-bar-track {
+            flex: 1;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
         .xp-bar-fill {
             height: 100%;
             background: linear-gradient(90deg, #fbbf24, #f59e0b);
             width: 0%;
-            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
             border-radius: 3px;
-            box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
         }
+
         .xp-label { font-size: 10px; font-weight: 700; color: var(--warning); white-space: nowrap; }
 
-        /* =========================================
-           ৪. প্রোগ্রেস বার
-           ========================================= */
+        /* =============================================
+           PROGRESS BAR
+           ============================================= */
         .progress-wrapper {
             width: 100%;
-            background: rgba(0, 0, 0, 0.3);
-            height: 4px;
+            background: rgba(0, 0, 0, 0.25);
+            height: 5px;
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .progress-bar {
@@ -500,7 +564,7 @@
             background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981);
             width: 0%;
             transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
             position: relative;
         }
 
@@ -508,7 +572,7 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
             animation: shimmer 2s infinite;
         }
 
@@ -517,14 +581,16 @@
             100% { transform: translateX(100%); }
         }
 
-        /* =========================================
-           ৫. কুইজ এরিয়া
-           ========================================= */
+        /* =============================================
+           QUIZ AREA
+           ============================================= */
         .quiz-area {
-            padding: 24px 22px;
+            padding: 28px 24px;
             flex: 1;
             position: relative;
-            min-height: 400px;
+            min-height: 380px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .slide-in { animation: slideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -538,46 +604,66 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
             font-size: 12px;
             color: var(--text-muted);
             font-weight: 500;
         }
 
         .badge {
-            background: rgba(109, 93, 252, 0.12);
+            background: var(--primary-soft);
             color: var(--primary);
-            padding: 3px 10px;
+            padding: 4px 12px;
             border-radius: 20px;
             font-size: 10px;
             font-weight: 600;
-            border: 1px solid rgba(109, 93, 252, 0.2);
+            border: 1px solid rgba(109, 93, 252, 0.25);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 120px;
         }
+
+        .bookmark-icon {
+            margin-left: 6px;
+            color: var(--text-muted);
+            font-size: 15px;
+            transition: var(--transition);
+            padding: 6px;
+            border-radius: 7px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .bookmark-icon:hover { color: var(--warning); background: var(--glass-hover); }
+        .bookmark-icon.active { color: var(--warning); filter: drop-shadow(0 0 8px rgba(251,191,36,0.6)); }
 
         .question-text {
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 600;
             color: var(--text-main);
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             line-height: 1.7;
             letter-spacing: -0.3px;
+            word-wrap: break-word;
         }
 
-        .options-container { display: flex; flex-direction: column; gap: 9px; }
+        .options-container { display: flex; flex-direction: column; gap: 10px; }
 
         .option {
             background: var(--glass);
             border: 2px solid var(--card-border);
-            padding: 13px 16px;
+            padding: 15px 18px;
             border-radius: var(--radius-md);
             cursor: pointer;
-            font-size: 14px;
+            font-size: 14.5px;
             color: var(--text-main);
             transition: var(--transition);
             display: flex;
             align-items: center;
             position: relative;
             overflow: hidden;
+            word-wrap: break-word;
         }
 
         .option::before {
@@ -592,7 +678,7 @@
         .option:hover:not(.disabled) {
             background: var(--glass-hover);
             border-color: var(--primary);
-            transform: translateX(6px);
+            transform: translateX(7px);
         }
 
         .option:hover:not(.disabled)::before {
@@ -601,7 +687,7 @@
         }
 
         .option.correct {
-            background: rgba(16, 185, 129, 0.12);
+            background: var(--success-soft);
             border-color: var(--success);
             color: var(--success);
             animation: pulseCorrect 0.5s;
@@ -611,7 +697,7 @@
         .option.correct::before { background: var(--success); }
 
         .option.wrong {
-            background: rgba(239, 68, 68, 0.12);
+            background: var(--danger-soft);
             border-color: var(--danger);
             color: var(--danger);
             animation: shake 0.4s;
@@ -634,24 +720,12 @@
             80% { transform: translateX(4px); }
         }
 
-        .bookmark-icon {
-            margin-left: 6px;
-            color: var(--text-muted);
-            font-size: 14px;
-            transition: var(--transition);
-            padding: 5px;
-            border-radius: 6px;
-        }
-
-        .bookmark-icon:hover { color: var(--warning); background: var(--glass-hover); }
-        .bookmark-icon.active { color: var(--warning); filter: drop-shadow(0 0 8px rgba(251,191,36,0.5)); }
-
-        /* ব্যাখ্যা */
+        /* Explanation */
         .explanation-panel {
-            margin-top: 14px;
-            padding: 12px 16px;
-            background: rgba(59, 130, 246, 0.08);
-            border: 1px solid rgba(59, 130, 246, 0.2);
+            margin-top: 16px;
+            padding: 14px 18px;
+            background: var(--info-soft);
+            border: 1px solid rgba(59, 130, 246, 0.25);
             border-radius: var(--radius-md);
             display: none;
             animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -667,32 +741,37 @@
         .explanation-panel .exp-header {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
             font-size: 12px;
             font-weight: 700;
             color: var(--info);
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
-        .explanation-panel .exp-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+        .explanation-panel .exp-text {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
 
-        /* =========================================
-           ৬. নেভিগেশন
-           ========================================= */
+        /* =============================================
+           NAVIGATION
+           ============================================= */
         .navigation-actions {
             display: flex;
             justify-content: space-between;
-            padding: 14px 22px;
-            background: rgba(0, 0, 0, 0.1);
+            padding: 16px 24px;
+            background: rgba(0, 0, 0, 0.08);
             border-top: 1px solid var(--card-border);
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
+            flex-shrink: 0;
         }
 
-        [data-theme="light"] .navigation-actions { background: rgba(255,255,255,0.3); }
+        [data-theme="light"] .navigation-actions { background: rgba(255,255,255,0.4); }
 
         .nav-btn {
-            padding: 10px 18px;
+            padding: 12px 20px;
             border: none;
             border-radius: var(--radius-md);
             font-size: 13px;
@@ -701,32 +780,37 @@
             transition: var(--transition);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
+            font-family: inherit;
+            white-space: nowrap;
         }
 
         .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; }
-        .btn-prev { background: var(--glass); color: var(--text-main); border: 1px solid var(--card-border); }
+
+        .btn-prev {
+            background: var(--glass);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
         .btn-prev:hover:not(:disabled) { background: var(--glass-hover); transform: translateY(-3px); }
 
         .btn-next {
             background: linear-gradient(135deg, var(--primary), #8b5cf6);
             color: white;
-            box-shadow: 0 4px 15px var(--primary-glow);
+            box-shadow: 0 4px 18px var(--primary-glow);
         }
-
-        .btn-next:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 12px 30px var(--primary-glow); }
+        .btn-next:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 12px 32px var(--primary-glow); }
 
         .btn-skip {
-            background: rgba(251, 191, 36, 0.1);
+            background: var(--warning-soft);
             color: var(--warning);
-            border: 1px solid rgba(251, 191, 36, 0.25);
+            border: 1px solid rgba(251, 191, 36, 0.3);
         }
-
         .btn-skip:hover:not(:disabled) { background: rgba(251, 191, 36, 0.2); transform: translateY(-3px); }
 
-        /* =========================================
-           ৭. টোস্ট
-           ========================================= */
+        /* =============================================
+           TOAST
+           ============================================= */
         .toast-container {
             position: fixed;
             top: 22px;
@@ -737,23 +821,24 @@
             gap: 10px;
             z-index: 9999;
             width: 92%;
-            max-width: 440px;
+            max-width: 460px;
             pointer-events: none;
         }
 
         .toast {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
+            background: var(--bg-elevated);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             border: 1px solid var(--card-border);
-            padding: 13px 16px;
+            padding: 14px 18px;
             border-radius: var(--radius-md);
             display: flex;
             align-items: flex-start;
-            gap: 10px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            gap: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
             transform: translateY(-120px) scale(0.95);
             opacity: 0;
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: var(--transition-bounce);
             pointer-events: auto;
             position: relative;
             overflow: hidden;
@@ -770,19 +855,20 @@
         .toast.info .toast-title { color: var(--primary); }
         .toast.info .toast-icon { color: var(--primary); }
 
-        .toast-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+        .toast-icon { font-size: 21px; flex-shrink: 0; margin-top: 2px; }
         .toast-content { flex: 1; }
-        .toast-title { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
-        .toast-msg { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+        .toast-title { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+        .toast-msg { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
 
-        /* =========================================
-           ৮. ফলাফল স্ক্রিন
-           ========================================= */
+        /* =============================================
+           RESULTS OVERLAY
+           ============================================= */
         .results-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -792,43 +878,46 @@
             visibility: hidden;
             transition: all 0.4s ease;
             overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .results-overlay.show { opacity: 1; visibility: visible; }
 
         .results-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
+            background: var(--bg-elevated);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             border: 1px solid var(--card-border);
-            border-radius: var(--radius-lg);
-            padding: 26px 22px;
+            border-radius: var(--radius-xl);
+            padding: 30px 26px;
             width: 100%;
-            max-width: 500px;
+            max-width: 520px;
             max-height: 92vh;
             overflow-y: auto;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
             transform: scale(0.9) translateY(20px);
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: var(--transition-bounce);
             text-align: center;
             margin: auto;
+            overscroll-behavior: contain;
         }
 
         .results-overlay.show .results-card { transform: scale(1) translateY(0); }
 
         .grade-badge {
-            width: 85px;
-            height: 85px;
+            width: 90px;
+            height: 90px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 34px;
+            font-size: 36px;
             font-weight: 800;
-            margin: 0 auto 14px;
+            margin: 0 auto 16px;
             background: linear-gradient(135deg, var(--primary), #8b5cf6);
             color: white;
-            box-shadow: 0 0 40px var(--primary-glow);
-            animation: gradeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 45px var(--primary-glow);
+            animation: gradeIn 0.6s var(--transition-bounce);
         }
 
         @keyframes gradeIn {
@@ -837,159 +926,276 @@
         }
 
         .results-title {
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 700;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
             background: linear-gradient(135deg, var(--primary), #34d399);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .results-subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
-        .chart-container { position: relative; height: 170px; margin-bottom: 18px; }
+        .results-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
 
-        .results-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 16px; }
+        .chart-container { position: relative; height: 180px; margin-bottom: 20px; }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
 
         .results-stat {
             background: var(--glass);
             border: 1px solid var(--card-border);
             border-radius: var(--radius-md);
-            padding: 9px 5px;
+            padding: 12px 6px;
         }
 
-        .results-stat .value { font-size: 18px; font-weight: 800; display: block; margin-bottom: 1px; }
-        .results-stat .label { font-size: 10px; color: var(--text-muted); font-weight: 500; }
+        .results-stat .value { font-size: 20px; font-weight: 800; display: block; margin-bottom: 2px; }
+        .results-stat .label { font-size: 10.5px; color: var(--text-muted); font-weight: 500; }
         .results-stat.correct .value { color: var(--success); }
         .results-stat.wrong .value { color: var(--danger); }
         .results-stat.total .value { color: var(--primary); }
 
-        .results-actions { display: flex; gap: 8px; flex-direction: column; }
+        .results-actions { display: flex; gap: 9px; flex-direction: column; }
 
         .results-btn {
-            padding: 11px 15px;
+            padding: 13px 18px;
             border: none;
             border-radius: var(--radius-md);
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
+            gap: 8px;
             font-family: inherit;
         }
 
         .results-btn.primary {
             background: linear-gradient(135deg, var(--primary), #8b5cf6);
             color: white;
-            box-shadow: 0 4px 15px var(--primary-glow);
+            box-shadow: 0 4px 18px var(--primary-glow);
         }
-
-        .results-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--primary-glow); }
+        .results-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--primary-glow); }
 
         .results-btn.secondary {
             background: var(--glass);
             color: var(--text-main);
             border: 1px solid var(--card-border);
         }
-
         .results-btn.secondary:hover { background: var(--glass-hover); transform: translateY(-2px); }
 
-        /* =========================================
-           ৯. অ্যাচিভমেন্ট
-           ========================================= */
+        /* =============================================
+           ACHIEVEMENT POPUP
+           ============================================= */
         .achievement-popup {
             position: fixed;
             top: 80px;
             right: 20px;
             background: linear-gradient(135deg, var(--warning), #f59e0b);
             color: white;
-            padding: 14px 18px;
+            padding: 16px 20px;
             border-radius: var(--radius-md);
-            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.4);
+            box-shadow: 0 20px 50px rgba(251, 191, 36, 0.5);
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             z-index: 10000;
-            transform: translateX(400px);
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            max-width: 320px;
+            transform: translateX(450px);
+            transition: transform 0.6s var(--transition-bounce);
+            max-width: 340px;
+            pointer-events: none;
         }
 
         .achievement-popup.show { transform: translateX(0); }
 
-        .achievement-popup .ach-icon { font-size: 28px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
-        .achievement-popup .ach-title { font-size: 11px; font-weight: 700; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
-        .achievement-popup .ach-name { font-size: 14px; font-weight: 700; margin-top: 1px; }
+        .achievement-popup .ach-icon { font-size: 30px; filter: drop-shadow(0 0 12px rgba(255,255,255,0.6)); flex-shrink: 0; }
+        .achievement-popup .ach-title { font-size: 11px; font-weight: 700; opacity: 0.95; text-transform: uppercase; letter-spacing: 0.5px; }
+        .achievement-popup .ach-name { font-size: 15px; font-weight: 700; margin-top: 2px; }
 
-        /* =========================================
-           ১০. মোবাইল রেসপন্সিভ
-           ========================================= */
-        @media (max-width: 640px) {
-            body { padding: 0; align-items: flex-start; }
-            .app-container { border-radius: 0; min-height: 100vh; border: none; max-width: 100%; }
-            .app-header { padding: 11px 12px; }
-            .app-header h1 { font-size: 15px; }
-            .app-header .tagline { font-size: 9px; }
-            .logo-icon-wrap { width: 34px; height: 34px; }
-            .logo-icon-wrap i { font-size: 16px; }
-            .xp-badge { padding: 5px 8px; font-size: 10px; }
-            .xp-badge .xp-level-label { display: none; }
-            .stats-bar { gap: 4px; }
-            .stat-item { padding: 5px 4px; font-size: 9px; min-width: 52px; }
-            .stat-item span { font-size: 14px; }
-            .timer-display { padding: 5px 4px; min-width: 52px; }
-            .timer-display span { font-size: 13px; }
-            .quiz-area { padding: 14px 12px; min-height: 300px; }
-            .question-text { font-size: 16px; line-height: 1.6; }
-            .option { padding: 11px 13px; font-size: 13px; }
-            .navigation-actions { padding: 9px; gap: 5px; }
-            .nav-btn { padding: 9px 10px; font-size: 11px; flex: 1; justify-content: center; }
-            .results-card { padding: 18px 14px; }
-            .grade-badge { width: 65px; height: 65px; font-size: 26px; }
-            .results-title { font-size: 16px; }
-            .dropdown-menu { min-width: 280px; right: -6px; }
-            .achievement-popup { top: 60px; right: 10px; left: 10px; max-width: none; }
-        }
-
-        @media (max-width: 380px) {
-            .app-header h1 { font-size: 13px; }
-            .header-actions { gap: 3px; }
-            .menu-btn { width: 34px; height: 34px; }
-            .xp-badge { padding: 4px 6px; font-size: 9px; }
-            .dropdown-menu { min-width: 260px; }
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-color); }
-        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
-
+        /* =============================================
+           KEYBOARD HINT
+           ============================================= */
         .kbd-hint {
-            font-size: 10px;
+            font-size: 10.5px;
             color: var(--text-muted);
             text-align: center;
-            padding: 6px;
+            padding: 8px;
             border-top: 1px solid var(--card-border);
             background: var(--glass);
+            flex-shrink: 0;
         }
 
         .kbd-hint kbd {
             background: var(--glass);
             border: 1px solid var(--card-border);
-            padding: 1px 4px;
-            border-radius: 3px;
+            padding: 2px 5px;
+            border-radius: 4px;
             font-family: monospace;
-            font-size: 9px;
+            font-size: 9.5px;
             margin: 0 1px;
         }
 
-        @media (max-width: 640px) { .kbd-hint { display: none; } }
         .hidden { display: none !important; }
 
-        /* টাইমার রিং (বিকল্প) */
-        .timer-ring {
-            display: none;
+        /* =============================================
+           SCROLLBAR
+           ============================================= */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-hover); }
+
+        /* =============================================
+           RESPONSIVE - TABLET
+           ============================================= */
+        @media (max-width: 768px) {
+            body { padding: 12px; align-items: flex-start; }
+            .app-container { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); border-radius: var(--radius-lg); }
+            .app-header { padding: 14px 16px; }
+            .quiz-area { padding: 22px 18px; }
+            .navigation-actions { padding: 14px 18px; }
+            .dropdown-menu { min-width: 280px; }
+        }
+
+        /* =============================================
+           RESPONSIVE - MOBILE
+           ============================================= */
+        @media (max-width: 640px) {
+            body { padding: 0; align-items: stretch; }
+            .app-container {
+                border-radius: 0;
+                min-height: 100vh;
+                min-height: 100dvh;
+                max-height: 100vh;
+                max-height: 100dvh;
+                border: none;
+                max-width: 100%;
+            }
+            .app-header { padding: 12px 14px; }
+            .app-header h1 { font-size: 16px; }
+            .app-header .tagline { font-size: 9.5px; }
+            .logo-icon-wrap { width: 38px; height: 38px; }
+            .logo-icon-wrap i { font-size: 17px; }
+            .xp-badge { padding: 6px 10px; font-size: 10.5px; gap: 5px; }
+            .xp-badge .xp-level-label { display: none; }
+            .menu-btn { width: 36px; height: 36px; font-size: 14px; }
+
+            .stats-bar { gap: 5px; margin-top: 10px; }
+            .stat-item { padding: 6px 4px; font-size: 9px; min-width: 52px; border-radius: var(--radius-sm); }
+            .stat-item span { font-size: 15px; }
+            .timer-display { padding: 6px 4px; min-width: 52px; border-radius: var(--radius-sm); }
+            .timer-display span { font-size: 14px; }
+
+            .quiz-area { padding: 16px 14px; min-height: 280px; }
+            .question-text { font-size: 17px; line-height: 1.65; margin-bottom: 18px; }
+            .option { padding: 13px 14px; font-size: 13.5px; border-radius: var(--radius-sm); }
+            .option:hover:not(.disabled) { transform: translateX(4px); }
+
+            .navigation-actions { padding: 12px 10px; gap: 7px; }
+            .nav-btn { padding: 11px 12px; font-size: 12px; flex: 1; justify-content: center; border-radius: var(--radius-sm); }
+            .nav-btn i { font-size: 11px; }
+
+            .dropdown-menu { min-width: 270px; max-width: calc(100vw - 28px); right: -8px; padding: 10px; }
+            .menu-search-box input { padding: 10px 10px 10px 34px; font-size: 12px; }
+            .menu-search-btn { padding: 0 11px; }
+            .menu-item { padding: 10px; font-size: 12.5px; }
+            .category-item { padding: 9px 10px; }
+            .category-item .cat-name { font-size: 12px; }
+
+            .results-card { padding: 22px 18px; border-radius: var(--radius-lg); }
+            .grade-badge { width: 72px; height: 72px; font-size: 28px; }
+            .results-title { font-size: 18px; }
+            .results-subtitle { font-size: 12px; margin-bottom: 16px; }
+            .chart-container { height: 155px; margin-bottom: 16px; }
+            .results-stat .value { font-size: 18px; }
+            .results-btn { padding: 12px 16px; font-size: 13px; }
+
+            .achievement-popup { top: 64px; right: 10px; left: 10px; max-width: none; padding: 14px 16px; }
+            .achievement-popup .ach-icon { font-size: 26px; }
+            .achievement-popup .ach-name { font-size: 14px; }
+
+            .kbd-hint { display: none; }
+            .toast-container { top: 14px; width: 94%; }
+            .toast { padding: 12px 14px; }
+            .toast-icon { font-size: 19px; }
+            .toast-title { font-size: 13px; }
+            .toast-msg { font-size: 12px; }
+
+            .xp-bar-wrapper { margin-top: 8px; }
+            .xp-label { font-size: 9px; }
+        }
+
+        /* =============================================
+           RESPONSIVE - SMALL MOBILE
+           ============================================= */
+        @media (max-width: 380px) {
+            .app-header { padding: 10px 10px; }
+            .app-header h1 { font-size: 14px; }
+            .app-header .tagline { font-size: 8.5px; }
+            .logo-icon-wrap { width: 34px; height: 34px; }
+            .logo-icon-wrap i { font-size: 15px; }
+            .header-actions { gap: 4px; }
+            .xp-badge { padding: 5px 8px; font-size: 9.5px; }
+            .menu-btn { width: 33px; height: 33px; font-size: 13px; }
+
+            .stats-bar { gap: 4px; }
+            .stat-item { padding: 5px 3px; font-size: 8.5px; min-width: 48px; }
+            .stat-item span { font-size: 13px; }
+            .timer-display { padding: 5px 3px; min-width: 48px; }
+            .timer-display span { font-size: 12px; }
+
+            .quiz-area { padding: 12px 10px; }
+            .question-text { font-size: 15.5px; }
+            .option { padding: 11px 12px; font-size: 12.5px; }
+
+            .nav-btn { padding: 10px 8px; font-size: 11px; gap: 4px; }
+            .nav-btn i { font-size: 10px; }
+
+            .dropdown-menu { min-width: 250px; }
+            .results-card { padding: 18px 14px; }
+            .grade-badge { width: 62px; height: 62px; font-size: 24px; }
+            .results-title { font-size: 16px; }
+            .chart-container { height: 140px; }
+        }
+
+        /* =============================================
+           TOUCH & INTERACTION IMPROVEMENTS
+           ============================================= */
+        @media (hover: none) {
+            .option:hover:not(.disabled) { transform: none; background: var(--glass); border-color: var(--card-border); }
+            .option:hover:not(.disabled)::before { background: transparent; }
+            .menu-item:hover { transform: none; }
+            .category-item:hover { transform: none; }
+            .stat-item:hover { transform: none; }
+            .xp-badge:hover { transform: none; }
+            .menu-btn:hover { transform: none; }
+            .nav-btn:hover:not(:disabled) { transform: none; }
+        }
+
+        /* Prevent text selection on options */
+        .option, .nav-btn, .menu-btn, .menu-item, .category-item, .stat-item, .xp-badge {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* Safe area for notched phones */
+        @supports (padding: env(safe-area-inset-top)) {
+            body {
+                padding-top: env(safe-area-inset-top);
+                padding-bottom: env(safe-area-inset-bottom);
+                padding-left: env(safe-area-inset-left);
+                padding-right: env(safe-area-inset-right);
+            }
+            @media (max-width: 640px) {
+                .app-header { padding-top: calc(12px + env(safe-area-inset-top)); }
+                .navigation-actions { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+            }
         }
     </style>
 </head>
@@ -997,7 +1203,7 @@
 
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- অ্যাচিভমেন্ট -->
+    <!-- Achievement Popup -->
     <div class="achievement-popup" id="achievementPopup">
         <div class="ach-icon"><i class="fas fa-trophy"></i></div>
         <div>
@@ -1006,7 +1212,7 @@
         </div>
     </div>
 
-    <!-- ফলাফল স্ক্রিন -->
+    <!-- Results Overlay -->
     <div class="results-overlay" id="resultsOverlay">
         <div class="results-card">
             <div class="grade-badge" id="gradeBadge">A+</div>
@@ -1043,6 +1249,7 @@
         </div>
     </div>
 
+    <!-- Main App -->
     <div class="app-container">
         <header class="app-header">
             <div class="header-top">
@@ -1057,14 +1264,13 @@
                     <div class="xp-badge" onclick="showProfile()" title="প্রোফাইল দেখুন">
                         <i class="fas fa-bolt"></i>
                         <span id="xpLevel">লেভেল ১</span>
-                        <span class="xp-level-label" style="opacity:0.7;">| <span id="xpPoints">০</span> XP</span>
+                        <span class="xp-level-label" style="opacity:0.75;">| <span id="xpPoints">০</span> XP</span>
                     </div>
                     <div class="menu-wrapper">
-                        <button class="menu-btn" onclick="toggleMenu(event)" title="মেনু">
+                        <button class="menu-btn" onclick="toggleMenu(event)" title="মেনু" aria-label="মেনু">
                             <i class="fas fa-ellipsis-v"></i>
                         </button>
                         <div class="dropdown-menu" id="dropdownMenu">
-                            <!-- সার্চ (মেনুতে উপরে) -->
                             <div class="menu-search-box">
                                 <div class="menu-search-wrapper">
                                     <input type="text" id="menuSearchInput" placeholder="প্রশ্ন / নাম্বার খুঁজুন...">
@@ -1105,7 +1311,7 @@
                                 <span id="soundLabel">সাউন্ড বন্ধ</span>
                             </button>
                             <button class="menu-item" onclick="toggleAutoAdvance()">
-                                <i class="fas fa-fast-forward" id="autoIcon"></i>
+                                <i class="fas fa-pause" id="autoIcon"></i>
                                 <span id="autoLabel">অটো-অ্যাডভান্স: বন্ধ</span>
                             </button>
                             <button class="menu-item" onclick="exportData()">
@@ -1189,17 +1395,19 @@
     </div>
 
     <script>
-        /* =========================================
-           ক্যাটাগরি ডেটা
-           ========================================= */
+        'use strict';
+
+        /* =============================================
+           CATEGORIES DATA
+           ============================================= */
         const CATEGORIES = {
             bangla1: {
                 name: "বাংলা ১ম পত্র", icon: "fa-book", color: "#ef4444",
                 questions: [
-                    { question: "১. 'অগ্ন্যাশয়' শব্দের সন্ধি বিচ্ছেদ কী?", options: ["ক) অগ্নি + আশয়", "খ) অগ্নি + আশয়", "গ) অগ্নি + আশয়", "ঘ) অগ্নি + আশয়"], correctAnswer: 0, explanation: "'অগ্নি' + 'আশয়' = 'অগ্ন্যাশয়'। এটি স্বরসন্ধির উদাহরণ।" },
-                    { question: "২. 'পরীক্ষা' শব্দের শুদ্ধ বানান কোনটি?", options: ["ক) পরিক্ষা", "খ) পরীক্ষা", "গ) পরীক্ষা", "ঘ) পরীক্ষা"], correctAnswer: 1, explanation: "'পরীক্ষা' শব্দে 'র' এর পরে 'ী' এবং 'ক্' এর পরে 'ষ' হয়। শুদ্ধ বানান 'পরীক্ষা'।" },
-                    { question: "৩. 'সভাপতি' শব্দের সন্ধি বিচ্ছেদ কী?", options: ["ক) সভা + পতি", "খ) সভা + পতি", "গ) সভা + পতি", "ঘ) সভা + পতি"], correctAnswer: 0, explanation: "'সভা' + 'পতি' = 'সভাপতি'। এটি পত্যসন্ধির উদাহরণ।" },
-                    { question: "৪. 'মুমূর্ষু' শব্দের শুদ্ধ বানান কোনটি?", options: ["ক) মুমুর্ষু", "খ) মুমূর্ষু", "গ) মুমূর্ষু", "ঘ) মুমুর্ষু"], correctAnswer: 1, explanation: "'মুমূর্ষু' শব্দে 'মু' এর পরে 'মূ' এবং 'ষ' এর পরে 'ু' হয়।" },
+                    { question: "১. 'অগ্ন্যাশয়' শব্দের সন্ধি বিচ্ছেদ কী?", options: ["ক) অগ্নি + আশয়", "খ) অগ্নি + আশ্রয়", "গ) অগ্নি + অশয়", "ঘ) অগ্নি + আশয়"], correctAnswer: 0, explanation: "'অগ্নি' + 'আশয়' = 'অগ্ন্যাশয়'। এটি স্বরসন্ধির উদাহরণ।" },
+                    { question: "২. 'পরীক্ষা' শব্দের শুদ্ধ বানান কোনটি?", options: ["ক) পরিক্ষা", "খ) পরীক্ষা", "গ) পরীক্ষ্যা", "ঘ) পারীক্ষা"], correctAnswer: 1, explanation: "'পরীক্ষা' শব্দে 'র' এর পরে 'ী' এবং 'ক্' এর পরে 'ষ' হয়। শুদ্ধ বানান 'পরীক্ষা'।" },
+                    { question: "৩. 'সভাপতি' শব্দের সন্ধি বিচ্ছেদ কী?", options: ["ক) সভা + পতি", "খ) সভা + আপতি", "গ) সভ + পতি", "ঘ) সভাপ + তি"], correctAnswer: 0, explanation: "'সভা' + 'পতি' = 'সভাপতি'। এটি পত্যসন্ধির উদাহরণ।" },
+                    { question: "৪. 'মুমূর্ষু' শব্দের শুদ্ধ বানান কোনটি?", options: ["ক) মুমুর্ষু", "খ) মুমূর্ষু", "গ) মুমূর্ষূ", "ঘ) মুমুর্ষূ"], correctAnswer: 1, explanation: "'মুমূর্ষু' শব্দে 'মু' এর পরে 'মূ' এবং 'ষ' এর পরে 'ু' হয়।" },
                     { question: "৫. 'নিরপরাধ' শব্দের সন্ধি বিচ্ছেদ কী?", options: ["ক) নির + পরাধ", "খ) নির + অপরাধ", "গ) নিঃ + পরাধ", "ঘ) নির + পরাধ"], correctAnswer: 1, explanation: "'নির' + 'অপরাধ' = 'নিরপরাধ'। 'অ' লোপ পেয়েছে।" }
                 ]
             },
@@ -1214,15 +1422,6 @@
             },
             english1: {
                 name: "ইংরেজি ১ম পত্র", icon: "fa-language", color: "#3b82f6",
-                questions: [
-                    { question: "1. Choose the correct sentence.", options: ["a) He go to school", "b) He goes to school", "c) He going to school", "d) He gone to school"], correctAnswer: 1, explanation: "Third person singular 'He' এর সাথে present indefinite tense এ verb এর সাথে 's' যোগ হয়। তাই 'He goes to school' সঠিক।" },
-                    { question: "2. What is the synonym of 'Happy'?", options: ["a) Sad", "b) Joyful", "c) Angry", "d) Tired"], correctAnswer: 1, explanation: "'Happy' এর সমার্থক শব্দ 'Joyful'। 'Sad' বিপরীত, 'Angry' ও 'Tired' ভিন্ন অর্থ।" },
-                    { question: "3. Choose the correct spelling.", options: ["a) Recieve", "b) Receive", "c) Receve", "d) Receeve"], correctAnswer: 1, explanation: "'Receive' শব্দে 'i' এর আগে 'e' হয়। এটি একটি প্রচলিত বানান নিয়ম।" },
-                    { question: "4. The past form of 'Go' is -", options: ["a) Goed", "b) Gone", "c) Went", "d) Going"], correctAnswer: 2, explanation: "'Go' এর past form 'Went'। 'Gone' হলো past participle।" }
-                ]
-            },
-            english2: {
-                name: "ইংরেজি ২য় পত্র", icon: "fa-language", color: "#3b82f6",
                 questions: [
                     { question: "1. Choose the correct sentence.", options: ["a) He go to school", "b) He goes to school", "c) He going to school", "d) He gone to school"], correctAnswer: 1, explanation: "Third person singular 'He' এর সাথে present indefinite tense এ verb এর সাথে 's' যোগ হয়। তাই 'He goes to school' সঠিক।" },
                     { question: "2. What is the synonym of 'Happy'?", options: ["a) Sad", "b) Joyful", "c) Angry", "d) Tired"], correctAnswer: 1, explanation: "'Happy' এর সমার্থক শব্দ 'Joyful'। 'Sad' বিপরীত, 'Angry' ও 'Tired' ভিন্ন অর্থ।" },
@@ -1250,9 +1449,9 @@
             }
         };
 
-        /* =========================================
-           অ্যাচিভমেন্ট
-           ========================================= */
+        /* =============================================
+           ACHIEVEMENTS
+           ============================================= */
         const ACHIEVEMENTS = [
             { id: 'first_correct', name: 'প্রথম সঠিক', icon: 'fa-star', desc: 'প্রথম সঠিক উত্তর', check: s => s.totalCorrect >= 1 },
             { id: 'ten_correct', name: '১০ সঠিক', icon: 'fa-medal', desc: '১০টি সঠিক উত্তর', check: s => s.totalCorrect >= 10 },
@@ -1266,12 +1465,13 @@
             { id: 'all_categories', name: 'সব ক্যাটাগরি', icon: 'fa-layer-group', desc: 'সব ক্যাটাগরিতে অংশ নিন', check: s => Object.keys(s.catPlayed || {}).length >= Object.keys(CATEGORIES).length }
         ];
 
-        /* =========================================
-           স্টেট
-           ========================================= */
+        /* =============================================
+           STATE
+           ============================================= */
         const QUESTION_TIME = 60;
         const XP_PER_CORRECT = 10;
         const XP_PER_LEVEL = 100;
+        const STORAGE_KEY = 'mcq_pro_v8';
 
         let currentQuestionIndex = 0;
         let userAnswers = {};
@@ -1286,7 +1486,6 @@
         let currentQuestions = [];
         let originalQuestions = [];
         let currentStreak = 0;
-        let sessionStartTime = Date.now();
         let sessionAnswers = {};
         let unlockedAchievements = {};
 
@@ -1295,12 +1494,12 @@
             catPlayed: {}, sessions: [], achievements: {}
         };
 
-        const toBn = (num) => num.toString().replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-
-        /* =========================================
-           DOM
-           ========================================= */
+        /* =============================================
+           UTILITIES
+           ============================================= */
+        const toBn = (num) => String(num).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
         const $ = id => document.getElementById(id);
+
         const qText = $('questionText');
         const optsContainer = $('optionsContainer');
         const qCounter = $('questionCounter');
@@ -1327,9 +1526,9 @@
         const xpLabel = $('xpLabel');
         const achievementPopup = $('achievementPopup');
 
-        /* =========================================
-           সাউন্ড
-           ========================================= */
+        /* =============================================
+           SOUND ENGINE
+           ============================================= */
         function playSound(type) {
             if (!soundEnabled) return;
             try {
@@ -1338,42 +1537,52 @@
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.connect(gain); gain.connect(audioCtx.destination);
-                if (type === 'correct') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.12);
-                    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.4);
-                } else if (type === 'wrong') {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(180, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + 0.25);
-                    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.4);
-                } else if (type === 'tick') {
-                    osc.type = 'square';
-                    osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
-                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.08);
-                } else if (type === 'levelup') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(1047, audioCtx.currentTime + 0.3);
-                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+
+                switch (type) {
+                    case 'correct':
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+                        osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.12);
+                        gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                        osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+                        break;
+                    case 'wrong':
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                        osc.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + 0.25);
+                        gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                        osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+                        break;
+                    case 'tick':
+                        osc.type = 'square';
+                        osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+                        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                        osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+                        break;
+                    case 'levelup':
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(523, audioCtx.currentTime);
+                        osc.frequency.exponentialRampToValueAtTime(1047, audioCtx.currentTime + 0.3);
+                        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                        osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+                        break;
                 }
-            } catch (e) {}
+            } catch (e) { /* silent */ }
         }
 
-        function vibrate(pattern) { if (navigator.vibrate) navigator.vibrate(pattern); }
+        function vibrate(pattern) {
+            if (navigator.vibrate) {
+                try { navigator.vibrate(pattern); } catch (e) {}
+            }
+        }
 
-        /* =========================================
-           টোস্ট
-           ========================================= */
+        /* =============================================
+           TOAST SYSTEM
+           ============================================= */
         function showToast(title, message, type = 'info') {
             const toast = document.createElement('div');
             toast.className = `toast ${type}`;
@@ -1386,27 +1595,38 @@
                 </div>`;
             toastContainer.appendChild(toast);
             requestAnimationFrame(() => setTimeout(() => toast.classList.add('show'), 10));
-            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 500); }, 3200);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 500);
+            }, 3400);
         }
 
         function showAchievement(ach) {
             $('achName').innerText = ach.name;
             achievementPopup.classList.add('show');
             playSound('levelup');
-            setTimeout(() => achievementPopup.classList.remove('show'), 4000);
+            setTimeout(() => achievementPopup.classList.remove('show'), 4200);
         }
 
-        /* =========================================
-           XP ও লেভেল
-           ========================================= */
+        /* =============================================
+           XP & LEVEL SYSTEM
+           ============================================= */
         function addXP(amount) {
             userProfile.xp += amount;
             const newLevel = Math.floor(userProfile.xp / XP_PER_LEVEL) + 1;
             const leveledUp = newLevel > userProfile.level;
             userProfile.level = newLevel;
+
             if (leveledUp) {
                 playSound('levelup');
-                confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 }, colors: ['#fbbf24', '#f59e0b', '#6d5dfc'] });
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 90,
+                        spread: 75,
+                        origin: { y: 0.7 },
+                        colors: ['#fbbf24', '#f59e0b', '#6d5dfc', '#10b981']
+                    });
+                }
                 vibrate([60, 30, 60]);
                 showToast('লেভেল আপ! 🎉', `অভিনন্দন! আপনি এখন লেভেল ${toBn(newLevel)}`, 'correct');
             }
@@ -1425,8 +1645,11 @@
 
         function checkAchievements() {
             const state = {
-                totalCorrect: userProfile.totalCorrect, maxStreak: userProfile.maxStreak,
-                hasPerfect: userProfile.hasPerfect, level: userProfile.level, catPlayed: userProfile.catPlayed
+                totalCorrect: userProfile.totalCorrect,
+                maxStreak: userProfile.maxStreak,
+                hasPerfect: userProfile.hasPerfect,
+                level: userProfile.level,
+                catPlayed: userProfile.catPlayed
             };
             ACHIEVEMENTS.forEach(ach => {
                 if (!unlockedAchievements[ach.id] && ach.check(state)) {
@@ -1438,9 +1661,9 @@
             });
         }
 
-        /* =========================================
-           ক্যাটাগরি
-           ========================================= */
+        /* =============================================
+           CATEGORY MANAGEMENT
+           ============================================= */
         function renderCategoryList() {
             let html = `
                 <div class="category-item ${currentCategory === 'all' ? 'active' : ''}" onclick="selectCategory('all')">
@@ -1469,8 +1692,15 @@
             categoryList.innerHTML = html;
         }
 
-        function getTotalQuestions() { return Object.values(CATEGORIES).reduce((s, c) => s + c.questions.length, 0); }
-        function getAllQuestions() { let all = []; for (const c of Object.values(CATEGORIES)) all = all.concat(c.questions); return all; }
+        function getTotalQuestions() {
+            return Object.values(CATEGORIES).reduce((s, c) => s + c.questions.length, 0);
+        }
+
+        function getAllQuestions() {
+            let all = [];
+            for (const c of Object.values(CATEGORIES)) all = all.concat(c.questions);
+            return all;
+        }
 
         function selectCategory(catKey) {
             currentCategory = catKey;
@@ -1480,7 +1710,6 @@
             currentQuestionIndex = 0;
             userAnswers = {};
             sessionAnswers = {};
-            sessionStartTime = Date.now();
             currentStreak = 0;
             if (!userProfile.catPlayed[catKey]) userProfile.catPlayed[catKey] = true;
             closeMenu();
@@ -1491,9 +1720,9 @@
             showToast('ক্যাটাগরি পরিবর্তিত', `${catKey === 'all' ? 'সকল' : CATEGORIES[catKey].name} - ${toBn(currentQuestions.length)} টি প্রশ্ন`, 'info');
         }
 
-        /* =========================================
-           প্রশ্ন শাফল
-           ========================================= */
+        /* =============================================
+           SHUFFLE
+           ============================================= */
         function shuffleQuestions() {
             closeMenu();
             currentQuestions = [...originalQuestions];
@@ -1504,18 +1733,17 @@
             currentQuestionIndex = 0;
             userAnswers = {};
             sessionAnswers = {};
-            sessionStartTime = Date.now();
             loadQuestion();
             saveState();
             showToast('প্রশ্ন শাফল সম্পন্ন', 'প্রশ্নগুলো এলোমেলো করা হয়েছে', 'info');
         }
 
-        /* =========================================
-           স্টেট
-           ========================================= */
+        /* =============================================
+           STATE PERSISTENCE
+           ============================================= */
         function loadSavedState() {
             try {
-                const saved = localStorage.getItem('mcq_ultimate_v7');
+                const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
                     const data = JSON.parse(saved);
                     currentCategory = data.currentCategory || 'all';
@@ -1531,12 +1759,17 @@
                 if (sound !== null) soundEnabled = sound === 'true';
                 const auto = localStorage.getItem('mcq_auto');
                 if (auto !== null) autoAdvance = auto === 'true';
-            } catch (e) {}
+            } catch (e) { /* silent */ }
 
             if (currentCategory === 'all') currentQuestions = getAllQuestions();
             else currentQuestions = [...(CATEGORIES[currentCategory]?.questions || [])];
             originalQuestions = [...currentQuestions];
-            if (!currentQuestions.length) { currentQuestions = getAllQuestions(); originalQuestions = [...currentQuestions]; currentCategory = 'all'; }
+
+            if (!currentQuestions.length) {
+                currentQuestions = getAllQuestions();
+                originalQuestions = [...currentQuestions];
+                currentCategory = 'all';
+            }
 
             updateThemeUI();
             updateSoundUI();
@@ -1547,15 +1780,20 @@
 
         function saveState() {
             try {
-                localStorage.setItem('mcq_ultimate_v7', JSON.stringify({
-                    currentCategory, currentQuestionIndex, userAnswers, bookmarks, userProfile, unlockedAchievements
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    currentCategory,
+                    currentQuestionIndex,
+                    userAnswers,
+                    bookmarks,
+                    userProfile,
+                    unlockedAchievements
                 }));
-            } catch (e) {}
+            } catch (e) { /* silent */ }
         }
 
-        /* =========================================
-           স্ট্যাটস
-           ========================================= */
+        /* =============================================
+           STATS
+           ============================================= */
         function updateStats() {
             let correct = 0, wrong = 0;
             for (const [idx, ans] of Object.entries(userAnswers)) {
@@ -1568,9 +1806,9 @@
             liveStreak.innerText = toBn(currentStreak);
         }
 
-        /* =========================================
-           টাইমার
-           ========================================= */
+        /* =============================================
+           TIMER
+           ============================================= */
         function startTimer() {
             stopTimer();
             timeLeft = QUESTION_TIME;
@@ -1579,11 +1817,19 @@
                 timeLeft--;
                 updateTimerUI();
                 if (timeLeft <= 10 && timeLeft > 0) playSound('tick');
-                if (timeLeft <= 0) { stopTimer(); handleTimeUp(); }
+                if (timeLeft <= 0) {
+                    stopTimer();
+                    handleTimeUp();
+                }
             }, 1000);
         }
 
-        function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
 
         function updateTimerUI() {
             timerValue.innerText = toBn(Math.max(0, timeLeft));
@@ -1605,13 +1851,15 @@
                 showExplanation(q);
                 updateStats();
                 saveState();
-                if (autoAdvance) setTimeout(() => { if (currentQuestionIndex < currentQuestions.length - 1) nextQuestion(); }, 1500);
+                if (autoAdvance && currentQuestionIndex < currentQuestions.length - 1) {
+                    setTimeout(() => nextQuestion(), 1600);
+                }
             }
         }
 
-        /* =========================================
-           বুকমার্ক
-           ========================================= */
+        /* =============================================
+           BOOKMARKS
+           ============================================= */
         function toggleBookmark() {
             const key = `${currentCategory}_${currentQuestionIndex}`;
             if (bookmarks[key]) {
@@ -1630,13 +1878,21 @@
 
         function updateBookmarkUI() {
             const key = `${currentCategory}_${currentQuestionIndex}`;
-            if (bookmarks[key]) { bookmarkIcon.classList.add('active'); bookmarkIcon.innerHTML = '<i class="fas fa-bookmark"></i>'; }
-            else { bookmarkIcon.classList.remove('active'); bookmarkIcon.innerHTML = '<i class="far fa-bookmark"></i>'; }
+            if (bookmarks[key]) {
+                bookmarkIcon.classList.add('active');
+                bookmarkIcon.innerHTML = '<i class="fas fa-bookmark"></i>';
+            } else {
+                bookmarkIcon.classList.remove('active');
+                bookmarkIcon.innerHTML = '<i class="far fa-bookmark"></i>';
+            }
         }
 
         function showBookmarks() {
             const keys = Object.keys(bookmarks).filter(k => bookmarks[k]);
-            if (keys.length === 0) { showToast('বুকমার্ক নেই', 'আপনি এখনো কোনো প্রশ্ন বুকমার্ক করেননি', 'info'); return; }
+            if (keys.length === 0) {
+                showToast('বুকমার্ক নেই', 'আপনি এখনো কোনো প্রশ্ন বুকমার্ক করেননি', 'info');
+                return;
+            }
             const firstKey = keys[0];
             const parts = firstKey.split('_');
             const cat = parts[0];
@@ -1647,21 +1903,25 @@
             showToast('বুকমার্ক', `আপনার ${toBn(keys.length)} টি বুকমার্ক আছে`, 'info');
         }
 
-        /* =========================================
-           ব্যাখ্যা
-           ========================================= */
+        /* =============================================
+           EXPLANATION
+           ============================================= */
         function showExplanation(q) {
             if (q.explanation) {
                 explanationText.innerText = q.explanation;
                 explanationPanel.classList.add('show');
-            } else explanationPanel.classList.remove('show');
+            } else {
+                explanationPanel.classList.remove('show');
+            }
         }
 
-        function hideExplanation() { explanationPanel.classList.remove('show'); }
+        function hideExplanation() {
+            explanationPanel.classList.remove('show');
+        }
 
-        /* =========================================
-           প্রশ্ন লোড
-           ========================================= */
+        /* =============================================
+           RENDER OPTIONS
+           ============================================= */
         function renderOptions(q, forceDisabled = false) {
             optsContainer.innerHTML = '';
             const answered = userAnswers[currentQuestionIndex] !== undefined;
@@ -1681,9 +1941,16 @@
             });
         }
 
+        /* =============================================
+           LOAD QUESTION
+           ============================================= */
         function loadQuestion() {
             hideExplanation();
-            if (!currentQuestions.length) { qText.innerText = 'এই ক্যাটাগরিতে কোনো প্রশ্ন নেই।'; optsContainer.innerHTML = ''; return; }
+            if (!currentQuestions.length) {
+                qText.innerText = 'এই ক্যাটাগরিতে কোনো প্রশ্ন নেই।';
+                optsContainer.innerHTML = '';
+                return;
+            }
             const q = currentQuestions[currentQuestionIndex];
             quizArea.classList.remove('slide-in');
             void quizArea.offsetWidth;
@@ -1707,20 +1974,25 @@
                 : 'পরবর্তী <i class="fas fa-chevron-right"></i>';
 
             stopTimer();
-            if (userAnswers[currentQuestionIndex] === undefined) startTimer();
-            else { timerValue.innerText = toBn(QUESTION_TIME); timerDisplay.classList.remove('warning', 'danger'); }
+            if (userAnswers[currentQuestionIndex] === undefined) {
+                startTimer();
+            } else {
+                timerValue.innerText = toBn(QUESTION_TIME);
+                timerDisplay.classList.remove('warning', 'danger');
+            }
 
             updateStats();
             saveState();
         }
 
-        /* =========================================
-           উত্তর সিলেক্ট
-           ========================================= */
+        /* =============================================
+           SELECT OPTION
+           ============================================= */
         function selectOption(selectedIndex) {
             if (userAnswers[currentQuestionIndex] !== undefined) return;
             const q = currentQuestions[currentQuestionIndex];
             const isCorrect = selectedIndex === q.correctAnswer;
+
             userAnswers[currentQuestionIndex] = selectedIndex;
             sessionAnswers[currentQuestionIndex] = selectedIndex;
             stopTimer();
@@ -1750,18 +2022,29 @@
             checkAchievements();
 
             if (autoAdvance && currentQuestionIndex < currentQuestions.length - 1) {
-                setTimeout(() => nextQuestion(), 1500);
+                setTimeout(() => nextQuestion(), 1600);
             }
         }
 
-        /* =========================================
-           নেভিগেশন
-           ========================================= */
-        function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; loadQuestion(); } }
-        function nextQuestion() {
-            if (currentQuestionIndex < currentQuestions.length - 1) { currentQuestionIndex++; loadQuestion(); }
-            else showResults();
+        /* =============================================
+           NAVIGATION
+           ============================================= */
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
         }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < currentQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
         function skipQuestion() {
             if (userAnswers[currentQuestionIndex] === undefined) {
                 const q = currentQuestions[currentQuestionIndex];
@@ -1774,18 +2057,23 @@
                 updateStats();
                 saveState();
             }
-            setTimeout(() => { if (currentQuestionIndex < currentQuestions.length - 1) nextQuestion(); else showResults(); }, 400);
+            setTimeout(() => {
+                if (currentQuestionIndex < currentQuestions.length - 1) nextQuestion();
+                else showResults();
+            }, 450);
         }
 
-        /* =========================================
-           মেনু সার্চ
-           ========================================= */
+        /* =============================================
+           MENU SEARCH
+           ============================================= */
         function menuSearch() {
             const input = $('menuSearchInput');
             const val = input.value.trim();
             if (!val) return;
+
             const bnToEn = str => str.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
             const numStr = bnToEn(val);
+
             if (/^\d+$/.test(numStr)) {
                 const n = parseInt(numStr) - 1;
                 if (n >= 0 && n < currentQuestions.length) {
@@ -1798,20 +2086,26 @@
                 showToast('পাওয়া যায়নি', 'এই নাম্বারের কোনো প্রশ্ন নেই!', 'wrong');
                 return;
             }
+
             const term = val.toLowerCase();
-            const found = currentQuestions.findIndex(q => q.question.toLowerCase().includes(term) || q.options.some(o => o.toLowerCase().includes(term)));
+            const found = currentQuestions.findIndex(q =>
+                q.question.toLowerCase().includes(term) ||
+                q.options.some(o => o.toLowerCase().includes(term))
+            );
+
             if (found !== -1) {
                 currentQuestionIndex = found;
                 loadQuestion();
                 input.value = '';
                 closeMenu();
-            } else showToast('পাওয়া যায়নি', 'প্রশ্নটি খুঁজে পাওয়া যায়নি!', 'wrong');
+            } else {
+                showToast('পাওয়া যায়নি', 'প্রশ্নটি খুঁজে পাওয়া যায়নি!', 'wrong');
+            }
         }
-        $('menuSearchInput').addEventListener('keypress', e => { if (e.key === 'Enter') menuSearch(); });
 
-        /* =========================================
-           থিম ও সাউন্ড
-           ========================================= */
+        /* =============================================
+           THEME & SETTINGS
+           ============================================= */
         function toggleTheme() {
             const cur = document.documentElement.getAttribute('data-theme') || 'dark';
             const next = cur === 'dark' ? 'light' : 'dark';
@@ -1824,8 +2118,13 @@
         function updateThemeUI() {
             const cur = document.documentElement.getAttribute('data-theme') || 'dark';
             const icon = $('themeIcon'), label = $('themeLabel');
-            if (cur === 'light') { icon.className = 'fas fa-sun'; label.innerText = 'ডার্ক থিম'; }
-            else { icon.className = 'fas fa-moon'; label.innerText = 'লাইট থিম'; }
+            if (cur === 'light') {
+                icon.className = 'fas fa-sun';
+                label.innerText = 'ডার্ক থিম';
+            } else {
+                icon.className = 'fas fa-moon';
+                label.innerText = 'লাইট থিম';
+            }
         }
 
         function toggleSound() {
@@ -1837,8 +2136,13 @@
 
         function updateSoundUI() {
             const icon = $('soundIcon'), label = $('soundLabel');
-            if (soundEnabled) { icon.className = 'fas fa-volume-up'; label.innerText = 'সাউন্ড বন্ধ'; }
-            else { icon.className = 'fas fa-volume-mute'; label.innerText = 'সাউন্ড চালু'; }
+            if (soundEnabled) {
+                icon.className = 'fas fa-volume-up';
+                label.innerText = 'সাউন্ড বন্ধ';
+            } else {
+                icon.className = 'fas fa-volume-mute';
+                label.innerText = 'সাউন্ড চালু';
+            }
         }
 
         function toggleAutoAdvance() {
@@ -1850,25 +2154,40 @@
 
         function updateAutoUI() {
             const icon = $('autoIcon'), label = $('autoLabel');
-            if (autoAdvance) { icon.className = 'fas fa-fast-forward'; label.innerText = 'অটো-অ্যাডভান্স: চালু'; }
-            else { icon.className = 'fas fa-pause'; label.innerText = 'অটো-অ্যাডভান্স: বন্ধ'; }
+            if (autoAdvance) {
+                icon.className = 'fas fa-fast-forward';
+                label.innerText = 'অটো-অ্যাডভান্স: চালু';
+            } else {
+                icon.className = 'fas fa-pause';
+                label.innerText = 'অটো-অ্যাডভান্স: বন্ধ';
+            }
         }
 
-        /* =========================================
-           মেনু
-           ========================================= */
-        function toggleMenu(e) { e.stopPropagation(); dropdownMenu.classList.toggle('open'); }
-        function closeMenu() { dropdownMenu.classList.remove('open'); }
-        document.addEventListener('click', e => { if (!e.target.closest('.menu-wrapper')) closeMenu(); });
+        /* =============================================
+           MENU
+           ============================================= */
+        function toggleMenu(e) {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('open');
+        }
 
-        /* =========================================
-           প্রোফাইল
-           ========================================= */
+        function closeMenu() {
+            dropdownMenu.classList.remove('open');
+        }
+
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.menu-wrapper')) closeMenu();
+        });
+
+        /* =============================================
+           PROFILE
+           ============================================= */
         function showProfile() {
             closeMenu();
             const achCount = Object.keys(unlockedAchievements).filter(k => unlockedAchievements[k]).length;
             const totalAch = ACHIEVEMENTS.length;
             const sessionsCount = userProfile.sessions.length;
+
             let html = `
                 <div style="text-align:left;font-size:13px;line-height:1.9;">
                     <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--card-border);">
@@ -1890,21 +2209,24 @@
                         <span>সেশন</span><b>${toBn(sessionsCount)}</b>
                     </div>
                 </div>`;
-            html += '<div style="margin-top:12px;text-align:left;"><b style="font-size:12px;">অ্যাচিভমেন্ট</b><div style="margin-top:6px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;">';
+
+            html += '<div style="margin-top:14px;text-align:left;"><b style="font-size:12px;">অ্যাচিভমেন্ট</b><div style="margin-top:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">';
             ACHIEVEMENTS.forEach(a => {
                 const unlocked = unlockedAchievements[a.id];
-                html += `<div style="text-align:center;padding:6px 2px;background:${unlocked ? 'rgba(251,191,36,0.12)' : 'var(--glass)'};border:1px solid ${unlocked ? 'var(--warning)' : 'var(--card-border)'};border-radius:7px;opacity:${unlocked ? 1 : 0.4};" title="${a.desc}">
-                    <i class="fas ${a.icon}" style="color:${unlocked ? 'var(--warning)' : 'var(--text-muted)'};font-size:14px;"></i>
-                    <div style="font-size:8px;margin-top:3px;font-weight:600;">${a.name}</div>
-                </div>`;
+                html += `
+                    <div style="text-align:center;padding:7px 2px;background:${unlocked ? 'var(--warning-soft)' : 'var(--glass)'};border:1px solid ${unlocked ? 'var(--warning)' : 'var(--card-border)'};border-radius:8px;opacity:${unlocked ? 1 : 0.35};" title="${a.desc}">
+                        <i class="fas ${a.icon}" style="color:${unlocked ? 'var(--warning)' : 'var(--text-muted)'};font-size:15px;"></i>
+                        <div style="font-size:8.5px;margin-top:3px;font-weight:600;">${a.name}</div>
+                    </div>`;
             });
             html += '</div></div>';
+
             showResultsModal('প্রোফাইল ও অ্যাচিভমেন্ট', html);
         }
 
-        /* =========================================
-           সেশন হিস্টোরি
-           ========================================= */
+        /* =============================================
+           SESSION HISTORY
+           ============================================= */
         function showSessionHistory() {
             closeMenu();
             if (userProfile.sessions.length === 0) {
@@ -1915,20 +2237,20 @@
             const recent = [...userProfile.sessions].reverse().slice(0, 20);
             recent.forEach(s => {
                 const date = new Date(s.date);
-                const dateStr = `${toBn(date.getDate())}/${toBn(date.getMonth()+1)}/${toBn(date.getFullYear())}`;
+                const dateStr = `${toBn(date.getDate())}/${toBn(date.getMonth() + 1)}/${toBn(date.getFullYear())}`;
                 const catName = s.category === 'all' ? 'সকল' : (CATEGORIES[s.category]?.name || s.category);
                 const pct = Math.round(s.pct);
                 const color = pct >= 70 ? 'var(--success)' : pct >= 40 ? 'var(--warning)' : 'var(--danger)';
                 html += `
-                    <div style="padding:9px 12px;background:var(--glass);border:1px solid var(--card-border);border-radius:8px;margin-bottom:6px;">
+                    <div style="padding:10px 13px;background:var(--glass);border:1px solid var(--card-border);border-radius:9px;margin-bottom:7px;">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <div>
-                                <div style="font-weight:700;font-size:12px;">${catName}</div>
-                                <div style="font-size:10px;color:var(--text-muted);">${dateStr}</div>
+                                <div style="font-weight:700;font-size:12.5px;">${catName}</div>
+                                <div style="font-size:10.5px;color:var(--text-muted);">${dateStr}</div>
                             </div>
                             <div style="text-align:right;">
-                                <div style="font-weight:800;color:${color};font-size:15px;">${toBn(pct)}%</div>
-                                <div style="font-size:10px;color:var(--text-muted);">${toBn(s.correct)}/${toBn(s.total)}</div>
+                                <div style="font-weight:800;color:${color};font-size:16px;">${toBn(pct)}%</div>
+                                <div style="font-size:10.5px;color:var(--text-muted);">${toBn(s.correct)}/${toBn(s.total)}</div>
                             </div>
                         </div>
                     </div>`;
@@ -1941,9 +2263,9 @@
             const overlay = $('resultsOverlay');
             const card = overlay.querySelector('.results-card');
             card.innerHTML = `
-                <div class="results-title" style="margin-bottom:14px;">${title}</div>
+                <div class="results-title" style="margin-bottom:16px;">${title}</div>
                 ${bodyHtml}
-                <div class="results-actions" style="margin-top:14px;">
+                <div class="results-actions" style="margin-top:16px;">
                     <button class="results-btn secondary" onclick="closeResults()"><i class="fas fa-times"></i> বন্ধ করুন</button>
                 </div>`;
             overlay.classList.add('show');
@@ -1971,9 +2293,9 @@
             }, 400);
         }
 
-        /* =========================================
-           ফলাফল
-           ========================================= */
+        /* =============================================
+           RESULTS
+           ============================================= */
         function showResults() {
             closeMenu();
             let correct = 0, wrong = 0, total = currentQuestions.length;
@@ -1988,15 +2310,29 @@
 
             const pct = total > 0 ? (correct / total) * 100 : 0;
             let grade = 'F', title = 'আরো চেষ্টা করুন', subtitle = 'হাল ছাড়বেন না!', gradeColor = 'var(--danger)';
-            if (pct >= 90) { grade = 'A+'; title = 'অসাধারণ!'; subtitle = 'আপনি চমৎকার করেছেন'; gradeColor = 'linear-gradient(135deg,#10b981,#34d399)'; }
-            else if (pct >= 80) { grade = 'A'; title = 'দুর্দান্ত!'; subtitle = 'আপনি খুব ভালো করেছেন'; gradeColor = 'linear-gradient(135deg,#10b981,#60a5fa)'; }
-            else if (pct >= 70) { grade = 'B'; title = 'ভালো!'; subtitle = 'আরো একটু চেষ্টা করুন'; gradeColor = 'linear-gradient(135deg,#60a5fa,#8b5cf6)'; }
-            else if (pct >= 60) { grade = 'C'; title = 'মোটামুটি'; subtitle = 'আরো অনুশীলন করুন'; gradeColor = 'linear-gradient(135deg,#fbbf24,#f59e0b)'; }
-            else if (pct >= 50) { grade = 'D'; title = 'পাস'; subtitle = 'আরো পড়াশোনা করুন'; gradeColor = 'linear-gradient(135deg,#f97316,#ef4444)'; }
+
+            if (pct >= 90) {
+                grade = 'A+'; title = 'অসাধারণ!'; subtitle = 'আপনি চমৎকার করেছেন';
+                gradeColor = 'linear-gradient(135deg,#10b981,#34d399)';
+            } else if (pct >= 80) {
+                grade = 'A'; title = 'দুর্দান্ত!'; subtitle = 'আপনি খুব ভালো করেছেন';
+                gradeColor = 'linear-gradient(135deg,#10b981,#60a5fa)';
+            } else if (pct >= 70) {
+                grade = 'B'; title = 'ভালো!'; subtitle = 'আরো একটু চেষ্টা করুন';
+                gradeColor = 'linear-gradient(135deg,#60a5fa,#8b5cf6)';
+            } else if (pct >= 60) {
+                grade = 'C'; title = 'মোটামুটি'; subtitle = 'আরো অনুশীলন করুন';
+                gradeColor = 'linear-gradient(135deg,#fbbf24,#f59e0b)';
+            } else if (pct >= 50) {
+                grade = 'D'; title = 'পাস'; subtitle = 'আরো পড়াশোনা করুন';
+                gradeColor = 'linear-gradient(135deg,#f97316,#ef4444)';
+            }
 
             if (pct === 100 && total > 0) userProfile.hasPerfect = true;
 
-            userProfile.sessions.push({ date: Date.now(), category: currentCategory, correct, total, pct });
+            userProfile.sessions.push({
+                date: Date.now(), category: currentCategory, correct, total, pct
+            });
             if (userProfile.sessions.length > 50) userProfile.sessions.shift();
 
             $('gradeBadge').innerText = grade;
@@ -2017,26 +2353,43 @@
                 if (resultsChartInstance) resultsChartInstance.destroy();
                 resultsChartInstance = new Chart(ctx.getContext('2d'), {
                     type: 'doughnut',
-                    data: { labels: ['সঠিক', 'ভুল'], datasets: [{ data: [correct, wrong], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0, hoverOffset: 8 }] },
+                    data: {
+                        labels: ['সঠিক', 'ভুল'],
+                        datasets: [{
+                            data: [correct, wrong],
+                            backgroundColor: ['#10b981', '#ef4444'],
+                            borderWidth: 0,
+                            hoverOffset: 8
+                        }]
+                    },
                     options: {
-                        responsive: true, maintainAspectRatio: false, cutout: '70%',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
                         plugins: {
                             legend: {
                                 position: 'bottom',
                                 labels: {
                                     color: getComputedStyle(document.documentElement).getPropertyValue('--text-main').trim(),
-                                    font: { family: 'Hind Siliguri', size: 11, weight: '600' }, padding: 8, usePointStyle: true
+                                    font: { family: 'Hind Siliguri', size: 11, weight: '600' },
+                                    padding: 10,
+                                    usePointStyle: true
                                 }
                             }
                         }
                     }
                 });
-            }, 50);
+            }, 60);
 
             $('resultsOverlay').classList.add('show');
 
-            if (pct >= 60) {
-                confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#6d5dfc', '#10b981', '#fbbf24', '#60a5fa'] });
+            if (pct >= 60 && typeof confetti === 'function') {
+                confetti({
+                    particleCount: 130,
+                    spread: 85,
+                    origin: { y: 0.6 },
+                    colors: ['#6d5dfc', '#10b981', '#fbbf24', '#60a5fa']
+                });
                 vibrate([80, 40, 80, 40, 120]);
             }
 
@@ -2049,7 +2402,6 @@
             sessionAnswers = {};
             currentQuestionIndex = 0;
             currentStreak = 0;
-            sessionStartTime = Date.now();
             saveState();
             closeResults();
             loadQuestion();
@@ -2059,9 +2411,14 @@
         function retryWrongQuestions() {
             const wrongIndices = [];
             for (const [idx, ans] of Object.entries(userAnswers)) {
-                if (currentQuestions[idx] && currentQuestions[idx].correctAnswer !== ans) wrongIndices.push(parseInt(idx));
+                if (currentQuestions[idx] && currentQuestions[idx].correctAnswer !== ans) {
+                    wrongIndices.push(parseInt(idx));
+                }
             }
-            if (wrongIndices.length === 0) { closeResults(); return; }
+            if (wrongIndices.length === 0) {
+                closeResults();
+                return;
+            }
             const wrongQuestions = wrongIndices.map(i => currentQuestions[i]);
             currentQuestions = wrongQuestions;
             originalQuestions = [...wrongQuestions];
@@ -2069,21 +2426,23 @@
             sessionAnswers = {};
             currentQuestionIndex = 0;
             currentStreak = 0;
-            sessionStartTime = Date.now();
             saveState();
             closeResults();
             loadQuestion();
             showToast('ভুল প্রশ্ন রিট্রাই', `${toBn(wrongQuestions.length)} টি ভুল প্রশ্ন দিয়ে নতুন সেশন`, 'info');
         }
 
-        /* =========================================
-           রিসেট
-           ========================================= */
+        /* =============================================
+           RESET ALL
+           ============================================= */
         function resetAll() {
             closeMenu();
             if (confirm('আপনি কি নিশ্চিত? সব উত্তর, বুকমার্ক, XP, অ্যাচিভমেন্ট ও অগ্রগতি মুছে যাবে।')) {
-                localStorage.removeItem('mcq_ultimate_v7');
-                userProfile = { xp: 0, level: 1, totalCorrect: 0, totalWrong: 0, maxStreak: 0, hasPerfect: false, catPlayed: {}, sessions: [], achievements: {} };
+                localStorage.removeItem(STORAGE_KEY);
+                userProfile = {
+                    xp: 0, level: 1, totalCorrect: 0, totalWrong: 0, maxStreak: 0, hasPerfect: false,
+                    catPlayed: {}, sessions: [], achievements: {}
+                };
                 unlockedAchievements = {};
                 currentCategory = 'all';
                 currentQuestions = getAllQuestions();
@@ -2093,7 +2452,6 @@
                 bookmarks = {};
                 currentStreak = 0;
                 sessionAnswers = {};
-                sessionStartTime = Date.now();
                 updateXPUI();
                 renderCategoryList();
                 loadQuestion();
@@ -2102,20 +2460,26 @@
             }
         }
 
-        /* =========================================
-           এক্সপোর্ট / ইমপোর্ট
-           ========================================= */
+        /* =============================================
+           EXPORT / IMPORT
+           ============================================= */
         function exportData() {
             closeMenu();
             const data = {
-                currentCategory, currentQuestionIndex, userAnswers, bookmarks, userProfile, unlockedAchievements,
-                exportedAt: new Date().toISOString(), version: '7.0'
+                currentCategory,
+                currentQuestionIndex,
+                userAnswers,
+                bookmarks,
+                userProfile,
+                unlockedAchievements,
+                exportedAt: new Date().toISOString(),
+                version: '8.0'
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `mcq-backup-${new Date().toISOString().slice(0,10)}.json`;
+            a.download = `mcq-backup-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('এক্সপোর্ট সম্পন্ন', 'আপনার ডেটা ডাউনলোড হয়েছে', 'correct');
@@ -2153,15 +2517,19 @@
             input.click();
         }
 
-        /* =========================================
-           কিবোর্ড
-           ========================================= */
+        /* =============================================
+           KEYBOARD CONTROLS
+           ============================================= */
         document.addEventListener('keydown', e => {
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-            if (['1','2','3','4'].includes(e.key)) {
+
+            if (['1', '2', '3', '4'].includes(e.key)) {
                 const idx = parseInt(e.key) - 1;
-                if (currentQuestions[currentQuestionIndex] && idx < currentQuestions[currentQuestionIndex].options.length &&
-                    userAnswers[currentQuestionIndex] === undefined) selectOption(idx);
+                if (currentQuestions[currentQuestionIndex] &&
+                    idx < currentQuestions[currentQuestionIndex].options.length &&
+                    userAnswers[currentQuestionIndex] === undefined) {
+                    selectOption(idx);
+                }
             }
             if (e.key === 'ArrowLeft') { e.preventDefault(); prevQuestion(); }
             if (e.key === 'ArrowRight') { e.preventDefault(); nextQuestion(); }
@@ -2171,20 +2539,30 @@
             if (e.key === 'Escape') { closeMenu(); closeResults(); }
         });
 
-        /* =========================================
-           সোয়াইপ
-           ========================================= */
+        $('menuSearchInput').addEventListener('keypress', e => {
+            if (e.key === 'Enter') menuSearch();
+        });
+
+        /* =============================================
+           SWIPE GESTURES
+           ============================================= */
         let touchStartX = 0, touchEndX = 0;
-        quizArea.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        quizArea.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
         quizArea.addEventListener('touchend', e => {
             touchEndX = e.changedTouches[0].screenX;
             const diff = touchStartX - touchEndX;
-            if (Math.abs(diff) > 80) { if (diff > 0) nextQuestion(); else prevQuestion(); }
+            if (Math.abs(diff) > 80) {
+                if (diff > 0) nextQuestion();
+                else prevQuestion();
+            }
         }, { passive: true });
 
-        /* =========================================
-           PWA
-           ========================================= */
+        /* =============================================
+           PWA SERVICE WORKER
+           ============================================= */
         if ('serviceWorker' in navigator) {
             const swCode = `
                 self.addEventListener('install', e => { self.skipWaiting(); });
@@ -2193,21 +2571,27 @@
                     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
                 });
             `;
-            const blob = new Blob([swCode], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(blob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
+            try {
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
+            } catch (e) { /* silent */ }
         }
 
-        /* =========================================
-           ইনিশিয়ালাইজ
-           ========================================= */
+        /* =============================================
+           INITIALIZATION
+           ============================================= */
         function init() {
             loadSavedState();
             loadQuestion();
             updateXPUI();
         }
 
-        document.addEventListener('DOMContentLoaded', init);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
     </script>
 </body>
 </html>
