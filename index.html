@@ -15,7 +15,7 @@
     
     <style>
         /* =========================================
-           ১. গ্লোবাল ভেরিয়েবল (ডার্ক/লাইট থিম)
+           ১. গ্লোবাল ভেরিয়েবল
            ========================================= */
         :root {
             --primary: #6d5dfc;
@@ -25,7 +25,7 @@
             --bg-gradient-1: rgba(109, 93, 252, 0.12);
             --bg-gradient-2: rgba(16, 185, 129, 0.08);
             --bg-gradient-3: rgba(239, 68, 68, 0.03);
-            --card-bg: rgba(18, 26, 40, 0.8);
+            --card-bg: rgba(18, 26, 40, 0.82);
             --card-border: rgba(255, 255, 255, 0.06);
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
@@ -53,7 +53,7 @@
             --bg-gradient-1: rgba(99, 102, 241, 0.1);
             --bg-gradient-2: rgba(16, 185, 129, 0.08);
             --bg-gradient-3: rgba(239, 68, 68, 0.03);
-            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.88);
             --card-border: rgba(0, 0, 0, 0.08);
             --text-main: #0f172a;
             --text-muted: #64748b;
@@ -137,7 +137,7 @@
            ৩. হেডার
            ========================================= */
         .app-header {
-            padding: 18px 24px;
+            padding: 16px 22px;
             border-bottom: 1px solid var(--card-border);
             background: linear-gradient(135deg, rgba(109, 93, 252, 0.08), rgba(16, 185, 129, 0.05));
             position: relative;
@@ -151,7 +151,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
             gap: 10px;
         }
 
@@ -200,10 +199,10 @@
         .xp-badge {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(245, 158, 11, 0.08));
             border: 1px solid rgba(251, 191, 36, 0.25);
-            padding: 6px 12px;
+            padding: 6px 11px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: 700;
@@ -213,7 +212,7 @@
         }
 
         .xp-badge:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(251, 191, 36, 0.25); }
-        .xp-badge i { font-size: 12px; }
+        .xp-badge i { font-size: 11px; }
 
         /* থ্রি-ডট মেনু */
         .menu-wrapper { position: relative; }
@@ -233,38 +232,86 @@
             transition: var(--transition);
         }
 
-        .menu-btn:hover {
-            background: var(--glass-hover);
-            transform: translateY(-2px);
-            border-color: var(--primary);
-        }
+        .menu-btn:hover { background: var(--glass-hover); transform: translateY(-2px); border-color: var(--primary); }
 
         .dropdown-menu {
             position: absolute;
             top: calc(100% + 8px);
             right: 0;
-            min-width: 270px;
+            min-width: 300px;
             background: var(--card-bg);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--card-border);
             border-radius: var(--radius-md);
             box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            padding: 8px;
+            padding: 10px;
             opacity: 0;
             visibility: hidden;
             transform: translateY(-10px) scale(0.95);
             transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
             z-index: 100;
-            max-height: 75vh;
+            max-height: 80vh;
             overflow-y: auto;
         }
 
-        .dropdown-menu.open {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
+        .dropdown-menu.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        /* মেনুতে সার্চ */
+        .menu-search-box {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+            padding: 0 2px;
         }
+
+        .menu-search-box input {
+            flex: 1;
+            padding: 10px 12px 10px 36px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--card-border);
+            background: var(--glass);
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .menu-search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .menu-search-box input::placeholder { color: var(--text-muted); }
+
+        .menu-search-wrapper { flex: 1; position: relative; }
+
+        .menu-search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .menu-search-btn {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            border: none;
+            color: white;
+            padding: 0 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-search-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px var(--primary-glow); }
 
         .menu-section-title {
             font-size: 10px;
@@ -272,17 +319,20 @@
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            padding: 8px 14px 4px;
+            padding: 8px 10px 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .menu-item {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: var(--radius-sm);
             cursor: pointer;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             color: var(--text-main);
             transition: var(--transition);
@@ -293,21 +343,31 @@
             font-family: inherit;
         }
 
-        .menu-item:hover { background: var(--glass-hover); transform: translateX(4px); }
-        .menu-item i { width: 18px; color: var(--primary); font-size: 14px; text-align: center; }
+        .menu-item:hover { background: var(--glass-hover); transform: translateX(3px); }
+        .menu-item i { width: 18px; color: var(--primary); font-size: 13px; text-align: center; }
         .menu-item.danger i { color: var(--danger); }
         .menu-item.danger { color: var(--danger); }
-        .menu-divider { height: 1px; background: var(--card-border); margin: 6px 4px; }
+        .menu-divider { height: 1px; background: var(--card-border); margin: 5px 4px; }
 
-        /* ক্যাটাগরি আইটেম */
+        .menu-item .kbd-badge {
+            margin-left: auto;
+            font-size: 10px;
+            color: var(--text-muted);
+            background: var(--glass);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* ক্যাটাগরি */
         .category-item {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 10px 14px;
+            padding: 9px 12px;
             border-radius: var(--radius-sm);
             cursor: pointer;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             color: var(--text-main);
             transition: var(--transition);
@@ -318,84 +378,39 @@
             font-family: inherit;
         }
 
-        .category-item:hover { background: var(--glass-hover); transform: translateX(4px); }
+        .category-item:hover { background: var(--glass-hover); transform: translateX(3px); }
         .category-item.active { background: rgba(109, 93, 252, 0.12); border-color: var(--primary); }
 
         .category-item .cat-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 11px;
             color: white;
             flex-shrink: 0;
         }
 
-        .category-item .cat-info { flex: 1; display: flex; flex-direction: column; gap: 1px; }
-        .category-item .cat-name { font-size: 13px; font-weight: 600; color: var(--text-main); }
-        .category-item .cat-count { font-size: 11px; color: var(--text-muted); font-weight: 500; }
-        .category-item .cat-check { color: var(--success); font-size: 14px; opacity: 0; transition: var(--transition); }
+        .category-item .cat-info { flex: 1; display: flex; flex-direction: column; gap: 0; }
+        .category-item .cat-name { font-size: 12px; font-weight: 600; color: var(--text-main); }
+        .category-item .cat-count { font-size: 10px; color: var(--text-muted); font-weight: 500; }
+        .category-item .cat-check { color: var(--success); font-size: 13px; opacity: 0; transition: var(--transition); }
         .category-item.active .cat-check { opacity: 1; }
-
-        /* সার্চ */
-        .search-container { display: flex; gap: 8px; }
-        .search-box { flex: 1; position: relative; }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 16px 12px 42px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--card-border);
-            background: var(--glass);
-            color: var(--text-main);
-            font-size: 14px;
-            outline: none;
-            transition: var(--transition);
-        }
-
-        .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); }
-        .search-box input::placeholder { color: var(--text-muted); }
-
-        .search-icon {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .jump-btn {
-            background: linear-gradient(135deg, var(--primary), #8b5cf6);
-            color: white;
-            border: none;
-            padding: 0 20px;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .jump-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--primary-glow); }
 
         /* স্ট্যাটস */
         .stats-bar { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 
         .stat-item {
             flex: 1;
-            min-width: 62px;
+            min-width: 58px;
             background: var(--glass);
             border: 1px solid var(--card-border);
-            padding: 8px 5px;
+            padding: 7px 4px;
             border-radius: var(--radius-md);
             text-align: center;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             transition: var(--transition);
         }
@@ -404,9 +419,9 @@
 
         .stat-item span {
             display: block;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
-            margin-bottom: 1px;
+            margin-bottom: 0;
             letter-spacing: -0.5px;
         }
 
@@ -414,28 +429,28 @@
         .stat-wrong span { color: var(--danger); }
         .stat-score span { color: var(--warning); }
         .stat-streak span { color: #f97316; }
-        .stat-item i { font-size: 10px; margin-right: 2px; opacity: 0.7; }
+        .stat-item i { font-size: 9px; margin-right: 2px; opacity: 0.7; }
 
         /* টাইমার */
         .timer-display {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            font-size: 11px;
+            gap: 3px;
+            font-size: 10px;
             font-weight: 700;
             color: var(--text-main);
             background: var(--glass);
             border: 1px solid var(--card-border);
-            padding: 8px 5px;
+            padding: 7px 4px;
             border-radius: var(--radius-md);
             transition: var(--transition);
             flex: 1;
-            min-width: 62px;
+            min-width: 58px;
         }
 
-        .timer-display i { color: var(--warning); font-size: 11px; }
-        .timer-display span { font-size: 16px; font-weight: 800; }
+        .timer-display i { color: var(--warning); font-size: 10px; }
+        .timer-display span { font-size: 15px; font-weight: 800; }
 
         .timer-display.warning {
             background: rgba(251, 191, 36, 0.12);
@@ -456,22 +471,9 @@
             50% { transform: scale(1.03); }
         }
 
-        /* XP প্রোগ্রেস বার */
-        .xp-bar-wrapper {
-            margin-top: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .xp-bar-track {
-            flex: 1;
-            height: 6px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 3px;
-            overflow: hidden;
-        }
-
+        /* XP বার */
+        .xp-bar-wrapper { margin-top: 9px; display: flex; align-items: center; gap: 8px; }
+        .xp-bar-track { flex: 1; height: 5px; background: rgba(0, 0, 0, 0.3); border-radius: 3px; overflow: hidden; }
         .xp-bar-fill {
             height: 100%;
             background: linear-gradient(90deg, #fbbf24, #f59e0b);
@@ -480,13 +482,7 @@
             border-radius: 3px;
             box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
         }
-
-        .xp-label {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--warning);
-            white-space: nowrap;
-        }
+        .xp-label { font-size: 10px; font-weight: 700; color: var(--warning); white-space: nowrap; }
 
         /* =========================================
            ৪. প্রোগ্রেস বার
@@ -525,7 +521,7 @@
            ৫. কুইজ এরিয়া
            ========================================= */
         .quiz-area {
-            padding: 26px 24px;
+            padding: 24px 22px;
             flex: 1;
             position: relative;
             min-height: 400px;
@@ -542,7 +538,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             font-size: 12px;
             color: var(--text-muted);
             font-weight: 500;
@@ -551,31 +547,31 @@
         .badge {
             background: rgba(109, 93, 252, 0.12);
             color: var(--primary);
-            padding: 4px 12px;
+            padding: 3px 10px;
             border-radius: 20px;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             border: 1px solid rgba(109, 93, 252, 0.2);
         }
 
         .question-text {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 600;
             color: var(--text-main);
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             line-height: 1.7;
             letter-spacing: -0.3px;
         }
 
-        .options-container { display: flex; flex-direction: column; gap: 10px; }
+        .options-container { display: flex; flex-direction: column; gap: 9px; }
 
         .option {
             background: var(--glass);
             border: 2px solid var(--card-border);
-            padding: 14px 17px;
+            padding: 13px 16px;
             border-radius: var(--radius-md);
             cursor: pointer;
-            font-size: 15px;
+            font-size: 14px;
             color: var(--text-main);
             transition: var(--transition);
             display: flex;
@@ -639,21 +635,21 @@
         }
 
         .bookmark-icon {
-            margin-left: 8px;
+            margin-left: 6px;
             color: var(--text-muted);
-            font-size: 15px;
+            font-size: 14px;
             transition: var(--transition);
-            padding: 6px;
+            padding: 5px;
             border-radius: 6px;
         }
 
         .bookmark-icon:hover { color: var(--warning); background: var(--glass-hover); }
         .bookmark-icon.active { color: var(--warning); filter: drop-shadow(0 0 8px rgba(251,191,36,0.5)); }
 
-        /* ব্যাখ্যা প্যানেল */
+        /* ব্যাখ্যা */
         .explanation-panel {
-            margin-top: 16px;
-            padding: 14px 18px;
+            margin-top: 14px;
+            padding: 12px 16px;
             background: rgba(59, 130, 246, 0.08);
             border: 1px solid rgba(59, 130, 246, 0.2);
             border-radius: var(--radius-md);
@@ -671,18 +667,14 @@
         .explanation-panel .exp-header {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 13px;
+            gap: 7px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--info);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
-        .explanation-panel .exp-text {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
+        .explanation-panel .exp-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
 
         /* =========================================
            ৬. নেভিগেশন
@@ -690,7 +682,7 @@
         .navigation-actions {
             display: flex;
             justify-content: space-between;
-            padding: 16px 24px;
+            padding: 14px 22px;
             background: rgba(0, 0, 0, 0.1);
             border-top: 1px solid var(--card-border);
             gap: 8px;
@@ -700,7 +692,7 @@
         [data-theme="light"] .navigation-actions { background: rgba(255,255,255,0.3); }
 
         .nav-btn {
-            padding: 11px 20px;
+            padding: 10px 18px;
             border: none;
             border-radius: var(--radius-md);
             font-size: 13px;
@@ -713,13 +705,7 @@
         }
 
         .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; }
-
-        .btn-prev {
-            background: var(--glass);
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-        }
-
+        .btn-prev { background: var(--glass); color: var(--text-main); border: 1px solid var(--card-border); }
         .btn-prev:hover:not(:disabled) { background: var(--glass-hover); transform: translateY(-3px); }
 
         .btn-next {
@@ -759,11 +745,11 @@
             background: var(--card-bg);
             backdrop-filter: blur(20px);
             border: 1px solid var(--card-border);
-            padding: 14px 18px;
+            padding: 13px 16px;
             border-radius: var(--radius-md);
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: 10px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
             transform: translateY(-120px) scale(0.95);
             opacity: 0;
@@ -774,23 +760,20 @@
         }
 
         .toast.show { transform: translateY(0) scale(1); opacity: 1; }
-
         .toast.correct { border-left: 4px solid var(--success); }
         .toast.correct .toast-title { color: var(--success); }
         .toast.correct .toast-icon { color: var(--success); }
-
         .toast.wrong { border-left: 4px solid var(--danger); }
         .toast.wrong .toast-title { color: var(--danger); }
         .toast.wrong .toast-icon { color: var(--danger); }
-
         .toast.info { border-left: 4px solid var(--primary); }
         .toast.info .toast-title { color: var(--primary); }
         .toast.info .toast-icon { color: var(--primary); }
 
-        .toast-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+        .toast-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
         .toast-content { flex: 1; }
-        .toast-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
-        .toast-msg { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+        .toast-title { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+        .toast-msg { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
 
         /* =========================================
            ৮. ফলাফল স্ক্রিন
@@ -818,7 +801,7 @@
             backdrop-filter: blur(20px);
             border: 1px solid var(--card-border);
             border-radius: var(--radius-lg);
-            padding: 28px 24px;
+            padding: 26px 22px;
             width: 100%;
             max-width: 500px;
             max-height: 92vh;
@@ -833,15 +816,15 @@
         .results-overlay.show .results-card { transform: scale(1) translateY(0); }
 
         .grade-badge {
-            width: 90px;
-            height: 90px;
+            width: 85px;
+            height: 85px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 36px;
+            font-size: 34px;
             font-weight: 800;
-            margin: 0 auto 16px;
+            margin: 0 auto 14px;
             background: linear-gradient(135deg, var(--primary), #8b5cf6);
             color: white;
             box-shadow: 0 0 40px var(--primary-glow);
@@ -854,33 +837,28 @@
         }
 
         .results-title {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             background: linear-gradient(135deg, var(--primary), #34d399);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .results-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
-        .chart-container { position: relative; height: 180px; margin-bottom: 20px; }
+        .results-subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+        .chart-container { position: relative; height: 170px; margin-bottom: 18px; }
 
-        .results-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 18px;
-        }
+        .results-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 16px; }
 
         .results-stat {
             background: var(--glass);
             border: 1px solid var(--card-border);
             border-radius: var(--radius-md);
-            padding: 10px 6px;
+            padding: 9px 5px;
         }
 
-        .results-stat .value { font-size: 19px; font-weight: 800; display: block; margin-bottom: 2px; }
-        .results-stat .label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+        .results-stat .value { font-size: 18px; font-weight: 800; display: block; margin-bottom: 1px; }
+        .results-stat .label { font-size: 10px; color: var(--text-muted); font-weight: 500; }
         .results-stat.correct .value { color: var(--success); }
         .results-stat.wrong .value { color: var(--danger); }
         .results-stat.total .value { color: var(--primary); }
@@ -888,17 +866,17 @@
         .results-actions { display: flex; gap: 8px; flex-direction: column; }
 
         .results-btn {
-            padding: 12px 16px;
+            padding: 11px 15px;
             border: none;
             border-radius: var(--radius-md);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 7px;
             font-family: inherit;
         }
 
@@ -919,7 +897,7 @@
         .results-btn.secondary:hover { background: var(--glass-hover); transform: translateY(-2px); }
 
         /* =========================================
-           ৯. অ্যাচিভমেন্ট টোস্ট
+           ৯. অ্যাচিভমেন্ট
            ========================================= */
         .achievement-popup {
             position: fixed;
@@ -927,7 +905,7 @@
             right: 20px;
             background: linear-gradient(135deg, var(--warning), #f59e0b);
             color: white;
-            padding: 16px 20px;
+            padding: 14px 18px;
             border-radius: var(--radius-md);
             box-shadow: 0 20px 40px rgba(251, 191, 36, 0.4);
             display: flex;
@@ -941,13 +919,9 @@
 
         .achievement-popup.show { transform: translateX(0); }
 
-        .achievement-popup .ach-icon {
-            font-size: 30px;
-            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
-        }
-
-        .achievement-popup .ach-title { font-size: 12px; font-weight: 700; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
-        .achievement-popup .ach-name { font-size: 15px; font-weight: 700; margin-top: 2px; }
+        .achievement-popup .ach-icon { font-size: 28px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+        .achievement-popup .ach-title { font-size: 11px; font-weight: 700; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
+        .achievement-popup .ach-name { font-size: 14px; font-weight: 700; margin-top: 1px; }
 
         /* =========================================
            ১০. মোবাইল রেসপন্সিভ
@@ -955,37 +929,36 @@
         @media (max-width: 640px) {
             body { padding: 0; align-items: flex-start; }
             .app-container { border-radius: 0; min-height: 100vh; border: none; max-width: 100%; }
-            .app-header { padding: 12px 12px; }
+            .app-header { padding: 11px 12px; }
             .app-header h1 { font-size: 15px; }
             .app-header .tagline { font-size: 9px; }
             .logo-icon-wrap { width: 34px; height: 34px; }
             .logo-icon-wrap i { font-size: 16px; }
-            .xp-badge { padding: 5px 9px; font-size: 11px; }
+            .xp-badge { padding: 5px 8px; font-size: 10px; }
             .xp-badge .xp-level-label { display: none; }
-            .search-container { flex-direction: column; gap: 6px; }
-            .jump-btn { padding: 11px; justify-content: center; }
-            .stats-bar { gap: 5px; }
-            .stat-item { padding: 6px 4px; font-size: 10px; min-width: 55px; }
-            .stat-item span { font-size: 15px; }
-            .timer-display { padding: 6px 4px; min-width: 55px; }
-            .timer-display span { font-size: 14px; }
-            .quiz-area { padding: 16px 12px; min-height: 300px; }
+            .stats-bar { gap: 4px; }
+            .stat-item { padding: 5px 4px; font-size: 9px; min-width: 52px; }
+            .stat-item span { font-size: 14px; }
+            .timer-display { padding: 5px 4px; min-width: 52px; }
+            .timer-display span { font-size: 13px; }
+            .quiz-area { padding: 14px 12px; min-height: 300px; }
             .question-text { font-size: 16px; line-height: 1.6; }
-            .option { padding: 12px 14px; font-size: 14px; }
-            .navigation-actions { padding: 10px; gap: 6px; }
-            .nav-btn { padding: 10px 12px; font-size: 12px; flex: 1; justify-content: center; }
-            .results-card { padding: 20px 16px; }
-            .grade-badge { width: 70px; height: 70px; font-size: 28px; }
-            .results-title { font-size: 17px; }
-            .dropdown-menu { min-width: 250px; right: -4px; }
+            .option { padding: 11px 13px; font-size: 13px; }
+            .navigation-actions { padding: 9px; gap: 5px; }
+            .nav-btn { padding: 9px 10px; font-size: 11px; flex: 1; justify-content: center; }
+            .results-card { padding: 18px 14px; }
+            .grade-badge { width: 65px; height: 65px; font-size: 26px; }
+            .results-title { font-size: 16px; }
+            .dropdown-menu { min-width: 280px; right: -6px; }
             .achievement-popup { top: 60px; right: 10px; left: 10px; max-width: none; }
         }
 
         @media (max-width: 380px) {
-            .app-header h1 { font-size: 14px; }
-            .header-actions { gap: 4px; }
+            .app-header h1 { font-size: 13px; }
+            .header-actions { gap: 3px; }
             .menu-btn { width: 34px; height: 34px; }
-            .xp-badge { padding: 4px 7px; font-size: 10px; }
+            .xp-badge { padding: 4px 6px; font-size: 9px; }
+            .dropdown-menu { min-width: 260px; }
         }
 
         ::-webkit-scrollbar { width: 8px; }
@@ -993,7 +966,7 @@
         ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
 
         .kbd-hint {
-            font-size: 11px;
+            font-size: 10px;
             color: var(--text-muted);
             text-align: center;
             padding: 6px;
@@ -1004,22 +977,27 @@
         .kbd-hint kbd {
             background: var(--glass);
             border: 1px solid var(--card-border);
-            padding: 2px 5px;
-            border-radius: 4px;
+            padding: 1px 4px;
+            border-radius: 3px;
             font-family: monospace;
-            font-size: 10px;
+            font-size: 9px;
             margin: 0 1px;
         }
 
         @media (max-width: 640px) { .kbd-hint { display: none; } }
         .hidden { display: none !important; }
+
+        /* টাইমার রিং (বিকল্প) */
+        .timer-ring {
+            display: none;
+        }
     </style>
 </head>
 <body>
 
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- অ্যাচিভমেন্ট পপআপ -->
+    <!-- অ্যাচিভমেন্ট -->
     <div class="achievement-popup" id="achievementPopup">
         <div class="ach-icon"><i class="fas fa-trophy"></i></div>
         <div>
@@ -1086,9 +1064,21 @@
                             <i class="fas fa-ellipsis-v"></i>
                         </button>
                         <div class="dropdown-menu" id="dropdownMenu">
-                            <div class="menu-section-title">ক্যাটাগরি</div>
+                            <!-- সার্চ (মেনুতে উপরে) -->
+                            <div class="menu-search-box">
+                                <div class="menu-search-wrapper">
+                                    <input type="text" id="menuSearchInput" placeholder="প্রশ্ন / নাম্বার খুঁজুন...">
+                                    <span class="menu-search-icon"><i class="fas fa-search"></i></span>
+                                </div>
+                                <button class="menu-search-btn" onclick="menuSearch()" title="খুঁজুন">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <div class="menu-divider"></div>
+                            <div class="menu-section-title"><i class="fas fa-layer-group"></i> ক্যাটাগরি</div>
                             <div id="categoryList"></div>
                             <div class="menu-divider"></div>
+                            <div class="menu-section-title"><i class="fas fa-cog"></i> অ্যাকশন</div>
                             <button class="menu-item" onclick="shuffleQuestions()">
                                 <i class="fas fa-random"></i> প্রশ্ন শাফল
                             </button>
@@ -1101,7 +1091,11 @@
                             <button class="menu-item" onclick="showResults()">
                                 <i class="fas fa-chart-bar"></i> ফলাফল দেখুন
                             </button>
+                            <button class="menu-item" onclick="showSessionHistory()">
+                                <i class="fas fa-history"></i> সেশন হিস্টোরি
+                            </button>
                             <div class="menu-divider"></div>
+                            <div class="menu-section-title"><i class="fas fa-sliders-h"></i> সেটিংস</div>
                             <button class="menu-item" onclick="toggleTheme()">
                                 <i class="fas fa-moon" id="themeIcon"></i>
                                 <span id="themeLabel">লাইট থিম</span>
@@ -1110,11 +1104,17 @@
                                 <i class="fas fa-volume-up" id="soundIcon"></i>
                                 <span id="soundLabel">সাউন্ড বন্ধ</span>
                             </button>
+                            <button class="menu-item" onclick="toggleAutoAdvance()">
+                                <i class="fas fa-fast-forward" id="autoIcon"></i>
+                                <span id="autoLabel">অটো-অ্যাডভান্স: বন্ধ</span>
+                            </button>
                             <button class="menu-item" onclick="exportData()">
                                 <i class="fas fa-download"></i> ডেটা এক্সপোর্ট
+                                <span class="kbd-badge">JSON</span>
                             </button>
                             <button class="menu-item" onclick="importData()">
                                 <i class="fas fa-upload"></i> ডেটা ইমপোর্ট
+                                <span class="kbd-badge">JSON</span>
                             </button>
                             <div class="menu-divider"></div>
                             <button class="menu-item danger" onclick="resetAll()">
@@ -1123,16 +1123,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="search-container">
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="প্রশ্ন বা নাম্বার লিখে খুঁজুন...">
-                    <span class="search-icon"><i class="fas fa-search"></i></span>
-                </div>
-                <button class="jump-btn" onclick="jumpToQuestion()">
-                    <i class="fas fa-arrow-right"></i> খুঁজুন
-                </button>
             </div>
 
             <div class="stats-bar">
@@ -1166,7 +1156,7 @@
         <main class="quiz-area" id="quizArea">
             <div class="question-meta">
                 <span id="questionCounter">প্রশ্ন ১ / ১০</span>
-                <div style="display:flex;gap:8px;align-items:center;">
+                <div style="display:flex;gap:6px;align-items:center;">
                     <span class="badge" id="questionBadge">MCQ</span>
                     <span class="bookmark-icon" id="bookmarkIcon" onclick="toggleBookmark()" title="বুকমার্ক">
                         <i class="far fa-bookmark"></i>
@@ -1200,7 +1190,7 @@
 
     <script>
         /* =========================================
-           ক্যাটাগরি ডেটা (ব্যাখ্যাসহ)
+           ক্যাটাগরি ডেটা
            ========================================= */
         const CATEGORIES = {
             bangla1: {
@@ -1231,6 +1221,15 @@
                     { question: "4. The past form of 'Go' is -", options: ["a) Goed", "b) Gone", "c) Went", "d) Going"], correctAnswer: 2, explanation: "'Go' এর past form 'Went'। 'Gone' হলো past participle।" }
                 ]
             },
+            english2: {
+                name: "ইংরেজি ২য় পত্র", icon: "fa-language", color: "#3b82f6",
+                questions: [
+                    { question: "1. Choose the correct sentence.", options: ["a) He go to school", "b) He goes to school", "c) He going to school", "d) He gone to school"], correctAnswer: 1, explanation: "Third person singular 'He' এর সাথে present indefinite tense এ verb এর সাথে 's' যোগ হয়। তাই 'He goes to school' সঠিক।" },
+                    { question: "2. What is the synonym of 'Happy'?", options: ["a) Sad", "b) Joyful", "c) Angry", "d) Tired"], correctAnswer: 1, explanation: "'Happy' এর সমার্থক শব্দ 'Joyful'। 'Sad' বিপরীত, 'Angry' ও 'Tired' ভিন্ন অর্থ।" },
+                    { question: "3. Choose the correct spelling.", options: ["a) Recieve", "b) Receive", "c) Receve", "d) Receeve"], correctAnswer: 1, explanation: "'Receive' শব্দে 'i' এর আগে 'e' হয়। এটি একটি প্রচলিত বানান নিয়ম।" },
+                    { question: "4. The past form of 'Go' is -", options: ["a) Goed", "b) Gone", "c) Went", "d) Going"], correctAnswer: 2, explanation: "'Go' এর past form 'Went'। 'Gone' হলো past participle।" }
+                ]
+            },
             math: {
                 name: "গণিত", icon: "fa-calculator", color: "#10b981",
                 questions: [
@@ -1252,7 +1251,7 @@
         };
 
         /* =========================================
-           অ্যাচিভমেন্ট ডেফিনিশন
+           অ্যাচিভমেন্ট
            ========================================= */
         const ACHIEVEMENTS = [
             { id: 'first_correct', name: 'প্রথম সঠিক', icon: 'fa-star', desc: 'প্রথম সঠিক উত্তর', check: s => s.totalCorrect >= 1 },
@@ -1280,6 +1279,7 @@
         let timerInterval = null;
         let timeLeft = QUESTION_TIME;
         let soundEnabled = true;
+        let autoAdvance = false;
         let audioCtx = null;
         let resultsChartInstance = null;
         let currentCategory = 'all';
@@ -1290,23 +1290,15 @@
         let sessionAnswers = {};
         let unlockedAchievements = {};
 
-        // ইউজার প্রোফাইল
         let userProfile = {
-            xp: 0,
-            level: 1,
-            totalCorrect: 0,
-            totalWrong: 0,
-            maxStreak: 0,
-            hasPerfect: false,
-            catPlayed: {},
-            sessions: [],
-            achievements: {}
+            xp: 0, level: 1, totalCorrect: 0, totalWrong: 0, maxStreak: 0, hasPerfect: false,
+            catPlayed: {}, sessions: [], achievements: {}
         };
 
         const toBn = (num) => num.toString().replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 
         /* =========================================
-           DOM হেল্পার
+           DOM
            ========================================= */
         const $ = id => document.getElementById(id);
         const qText = $('questionText');
@@ -1316,7 +1308,6 @@
         const progressBar = $('progressBar');
         const prevBtn = $('prevBtn');
         const nextBtn = $('nextBtn');
-        const skipBtn = $('skipBtn');
         const quizArea = $('quizArea');
         const toastContainer = $('toastContainer');
         const liveCorrect = $('liveCorrect');
@@ -1432,23 +1423,17 @@
             xpLabel.innerText = `${toBn(xpInLevel)} / ${toBn(XP_PER_LEVEL)} XP`;
         }
 
-        /* =========================================
-           অ্যাচিভমেন্ট
-           ========================================= */
         function checkAchievements() {
             const state = {
-                totalCorrect: userProfile.totalCorrect,
-                maxStreak: userProfile.maxStreak,
-                hasPerfect: userProfile.hasPerfect,
-                level: userProfile.level,
-                catPlayed: userProfile.catPlayed
+                totalCorrect: userProfile.totalCorrect, maxStreak: userProfile.maxStreak,
+                hasPerfect: userProfile.hasPerfect, level: userProfile.level, catPlayed: userProfile.catPlayed
             };
             ACHIEVEMENTS.forEach(ach => {
                 if (!unlockedAchievements[ach.id] && ach.check(state)) {
                     unlockedAchievements[ach.id] = true;
                     userProfile.achievements[ach.id] = true;
                     showAchievement(ach);
-                    addXP(25); // বোনাস XP
+                    addXP(25);
                 }
             });
         }
@@ -1489,8 +1474,8 @@
 
         function selectCategory(catKey) {
             currentCategory = catKey;
-            if (catKey === 'all') { currentQuestions = getAllQuestions(); }
-            else { currentQuestions = [...CATEGORIES[catKey].questions]; }
+            if (catKey === 'all') currentQuestions = getAllQuestions();
+            else currentQuestions = [...CATEGORIES[catKey].questions];
             originalQuestions = [...currentQuestions];
             currentQuestionIndex = 0;
             userAnswers = {};
@@ -1512,7 +1497,6 @@
         function shuffleQuestions() {
             closeMenu();
             currentQuestions = [...originalQuestions];
-            // Fisher-Yates shuffle
             for (let i = currentQuestions.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [currentQuestions[i], currentQuestions[j]] = [currentQuestions[j], currentQuestions[i]];
@@ -1527,11 +1511,11 @@
         }
 
         /* =========================================
-           স্টেট ম্যানেজমেন্ট
+           স্টেট
            ========================================= */
         function loadSavedState() {
             try {
-                const saved = localStorage.getItem('mcq_ultimate_v6');
+                const saved = localStorage.getItem('mcq_ultimate_v7');
                 if (saved) {
                     const data = JSON.parse(saved);
                     currentCategory = data.currentCategory || 'all';
@@ -1545,6 +1529,8 @@
                 if (theme) document.documentElement.setAttribute('data-theme', theme);
                 const sound = localStorage.getItem('mcq_sound');
                 if (sound !== null) soundEnabled = sound === 'true';
+                const auto = localStorage.getItem('mcq_auto');
+                if (auto !== null) autoAdvance = auto === 'true';
             } catch (e) {}
 
             if (currentCategory === 'all') currentQuestions = getAllQuestions();
@@ -1554,13 +1540,14 @@
 
             updateThemeUI();
             updateSoundUI();
+            updateAutoUI();
             updateXPUI();
             renderCategoryList();
         }
 
         function saveState() {
             try {
-                localStorage.setItem('mcq_ultimate_v6', JSON.stringify({
+                localStorage.setItem('mcq_ultimate_v7', JSON.stringify({
                     currentCategory, currentQuestionIndex, userAnswers, bookmarks, userProfile, unlockedAchievements
                 }));
             } catch (e) {}
@@ -1618,6 +1605,7 @@
                 showExplanation(q);
                 updateStats();
                 saveState();
+                if (autoAdvance) setTimeout(() => { if (currentQuestionIndex < currentQuestions.length - 1) nextQuestion(); }, 1500);
             }
         }
 
@@ -1666,9 +1654,7 @@
             if (q.explanation) {
                 explanationText.innerText = q.explanation;
                 explanationPanel.classList.add('show');
-            } else {
-                explanationPanel.classList.remove('show');
-            }
+            } else explanationPanel.classList.remove('show');
         }
 
         function hideExplanation() { explanationPanel.classList.remove('show'); }
@@ -1709,8 +1695,6 @@
 
             renderOptions(q);
             updateBookmarkUI();
-
-            // যদি আগে উত্তর দেওয়া থাকে, ব্যাখ্যা দেখান
             if (userAnswers[currentQuestionIndex] !== undefined) showExplanation(q);
 
             const progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
@@ -1764,6 +1748,10 @@
             updateXPUI();
             saveState();
             checkAchievements();
+
+            if (autoAdvance && currentQuestionIndex < currentQuestions.length - 1) {
+                setTimeout(() => nextQuestion(), 1500);
+            }
         }
 
         /* =========================================
@@ -1790,26 +1778,36 @@
         }
 
         /* =========================================
-           সার্চ
+           মেনু সার্চ
            ========================================= */
-        function jumpToQuestion() {
-            const input = $('searchInput');
+        function menuSearch() {
+            const input = $('menuSearchInput');
             const val = input.value.trim();
             if (!val) return;
             const bnToEn = str => str.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
             const numStr = bnToEn(val);
             if (/^\d+$/.test(numStr)) {
                 const n = parseInt(numStr) - 1;
-                if (n >= 0 && n < currentQuestions.length) { currentQuestionIndex = n; loadQuestion(); input.value = ''; return; }
+                if (n >= 0 && n < currentQuestions.length) {
+                    currentQuestionIndex = n;
+                    loadQuestion();
+                    input.value = '';
+                    closeMenu();
+                    return;
+                }
                 showToast('পাওয়া যায়নি', 'এই নাম্বারের কোনো প্রশ্ন নেই!', 'wrong');
                 return;
             }
             const term = val.toLowerCase();
             const found = currentQuestions.findIndex(q => q.question.toLowerCase().includes(term) || q.options.some(o => o.toLowerCase().includes(term)));
-            if (found !== -1) { currentQuestionIndex = found; loadQuestion(); input.value = ''; }
-            else showToast('পাওয়া যায়নি', 'প্রশ্নটি খুঁজে পাওয়া যায়নি!', 'wrong');
+            if (found !== -1) {
+                currentQuestionIndex = found;
+                loadQuestion();
+                input.value = '';
+                closeMenu();
+            } else showToast('পাওয়া যায়নি', 'প্রশ্নটি খুঁজে পাওয়া যায়নি!', 'wrong');
         }
-        $('searchInput').addEventListener('keypress', e => { if (e.key === 'Enter') jumpToQuestion(); });
+        $('menuSearchInput').addEventListener('keypress', e => { if (e.key === 'Enter') menuSearch(); });
 
         /* =========================================
            থিম ও সাউন্ড
@@ -1843,6 +1841,19 @@
             else { icon.className = 'fas fa-volume-mute'; label.innerText = 'সাউন্ড চালু'; }
         }
 
+        function toggleAutoAdvance() {
+            autoAdvance = !autoAdvance;
+            localStorage.setItem('mcq_auto', autoAdvance);
+            updateAutoUI();
+            showToast('অটো-অ্যাডভান্স', autoAdvance ? 'চালু হয়েছে' : 'বন্ধ হয়েছে', 'info');
+        }
+
+        function updateAutoUI() {
+            const icon = $('autoIcon'), label = $('autoLabel');
+            if (autoAdvance) { icon.className = 'fas fa-fast-forward'; label.innerText = 'অটো-অ্যাডভান্স: চালু'; }
+            else { icon.className = 'fas fa-pause'; label.innerText = 'অটো-অ্যাডভান্স: বন্ধ'; }
+        }
+
         /* =========================================
            মেনু
            ========================================= */
@@ -1859,51 +1870,80 @@
             const totalAch = ACHIEVEMENTS.length;
             const sessionsCount = userProfile.sessions.length;
             let html = `
-                <div style="text-align:left;font-size:14px;line-height:1.9;">
-                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--card-border);">
+                <div style="text-align:left;font-size:13px;line-height:1.9;">
+                    <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--card-border);">
                         <span>লেভেল</span><b>${toBn(userProfile.level)}</b>
                     </div>
-                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--card-border);">
+                    <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--card-border);">
                         <span>মোট XP</span><b>${toBn(userProfile.xp)}</b>
                     </div>
-                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--card-border);">
+                    <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--card-border);">
                         <span>মোট সঠিক</span><b style="color:var(--success);">${toBn(userProfile.totalCorrect)}</b>
                     </div>
-                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--card-border);">
+                    <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--card-border);">
                         <span>সর্বোচ্চ স্ট্রিক</span><b style="color:var(--warning);">${toBn(userProfile.maxStreak)}</b>
                     </div>
-                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--card-border);">
+                    <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--card-border);">
                         <span>অ্যাচিভমেন্ট</span><b>${toBn(achCount)} / ${toBn(totalAch)}</b>
                     </div>
-                    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--card-border);">
+                    <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--card-border);">
                         <span>সেশন</span><b>${toBn(sessionsCount)}</b>
                     </div>
-                    <div style="margin-top:12px;padding:10px;background:var(--glass);border-radius:8px;font-size:12px;color:var(--text-muted);">
-                        অ্যাচিভমেন্ট আনলক করতে আরো অনুশীলন করুন!
-                    </div>
                 </div>`;
-            // অ্যাচিভমেন্ট তালিকা
-            html += '<div style="margin-top:14px;text-align:left;"><b style="font-size:13px;">অ্যাচিভমেন্ট</b><div style="margin-top:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">';
+            html += '<div style="margin-top:12px;text-align:left;"><b style="font-size:12px;">অ্যাচিভমেন্ট</b><div style="margin-top:6px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;">';
             ACHIEVEMENTS.forEach(a => {
                 const unlocked = unlockedAchievements[a.id];
-                html += `<div style="text-align:center;padding:8px 2px;background:${unlocked ? 'rgba(251,191,36,0.12)' : 'var(--glass)'};border:1px solid ${unlocked ? 'var(--warning)' : 'var(--card-border)'};border-radius:8px;opacity:${unlocked ? 1 : 0.4};" title="${a.desc}">
-                    <i class="fas ${a.icon}" style="color:${unlocked ? 'var(--warning)' : 'var(--text-muted)'};font-size:16px;"></i>
-                    <div style="font-size:9px;margin-top:4px;font-weight:600;">${a.name}</div>
+                html += `<div style="text-align:center;padding:6px 2px;background:${unlocked ? 'rgba(251,191,36,0.12)' : 'var(--glass)'};border:1px solid ${unlocked ? 'var(--warning)' : 'var(--card-border)'};border-radius:7px;opacity:${unlocked ? 1 : 0.4};" title="${a.desc}">
+                    <i class="fas ${a.icon}" style="color:${unlocked ? 'var(--warning)' : 'var(--text-muted)'};font-size:14px;"></i>
+                    <div style="font-size:8px;margin-top:3px;font-weight:600;">${a.name}</div>
                 </div>`;
             });
             html += '</div></div>';
-
             showResultsModal('প্রোফাইল ও অ্যাচিভমেন্ট', html);
         }
 
+        /* =========================================
+           সেশন হিস্টোরি
+           ========================================= */
+        function showSessionHistory() {
+            closeMenu();
+            if (userProfile.sessions.length === 0) {
+                showToast('হিস্টোরি নেই', 'আপনি এখনো কোনো কুইজ সম্পন্ন করেননি', 'info');
+                return;
+            }
+            let html = '<div style="text-align:left;font-size:13px;max-height:60vh;overflow-y:auto;">';
+            const recent = [...userProfile.sessions].reverse().slice(0, 20);
+            recent.forEach(s => {
+                const date = new Date(s.date);
+                const dateStr = `${toBn(date.getDate())}/${toBn(date.getMonth()+1)}/${toBn(date.getFullYear())}`;
+                const catName = s.category === 'all' ? 'সকল' : (CATEGORIES[s.category]?.name || s.category);
+                const pct = Math.round(s.pct);
+                const color = pct >= 70 ? 'var(--success)' : pct >= 40 ? 'var(--warning)' : 'var(--danger)';
+                html += `
+                    <div style="padding:9px 12px;background:var(--glass);border:1px solid var(--card-border);border-radius:8px;margin-bottom:6px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <div>
+                                <div style="font-weight:700;font-size:12px;">${catName}</div>
+                                <div style="font-size:10px;color:var(--text-muted);">${dateStr}</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-weight:800;color:${color};font-size:15px;">${toBn(pct)}%</div>
+                                <div style="font-size:10px;color:var(--text-muted);">${toBn(s.correct)}/${toBn(s.total)}</div>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+            html += '</div>';
+            showResultsModal('সেশন হিস্টোরি', html);
+        }
+
         function showResultsModal(title, bodyHtml) {
-            // reuse results overlay
             const overlay = $('resultsOverlay');
             const card = overlay.querySelector('.results-card');
             card.innerHTML = `
-                <div class="results-title" style="margin-bottom:16px;">${title}</div>
+                <div class="results-title" style="margin-bottom:14px;">${title}</div>
                 ${bodyHtml}
-                <div class="results-actions" style="margin-top:16px;">
+                <div class="results-actions" style="margin-top:14px;">
                     <button class="results-btn secondary" onclick="closeResults()"><i class="fas fa-times"></i> বন্ধ করুন</button>
                 </div>`;
             overlay.classList.add('show');
@@ -1911,7 +1951,6 @@
 
         function closeResults() {
             $('resultsOverlay').classList.remove('show');
-            // restore original results card
             setTimeout(() => {
                 const card = $('resultsOverlay').querySelector('.results-card');
                 card.innerHTML = `
@@ -1955,9 +1994,8 @@
             else if (pct >= 60) { grade = 'C'; title = 'মোটামুটি'; subtitle = 'আরো অনুশীলন করুন'; gradeColor = 'linear-gradient(135deg,#fbbf24,#f59e0b)'; }
             else if (pct >= 50) { grade = 'D'; title = 'পাস'; subtitle = 'আরো পড়াশোনা করুন'; gradeColor = 'linear-gradient(135deg,#f97316,#ef4444)'; }
 
-            if (pct === 100 && total > 0) { userProfile.hasPerfect = true; }
+            if (pct === 100 && total > 0) userProfile.hasPerfect = true;
 
-            // সেশন সংরক্ষণ
             userProfile.sessions.push({ date: Date.now(), category: currentCategory, correct, total, pct });
             if (userProfile.sessions.length > 50) userProfile.sessions.shift();
 
@@ -1969,12 +2007,10 @@
             $('resWrong').innerText = toBn(wrong);
             $('resTotal').innerText = toBn(total);
 
-            // ভুল প্রশ্ন রিট্রাই বাটন
             const wrongBtn = $('retryWrongBtn');
             if (wrong > 0 && unanswered < total) wrongBtn.style.display = 'flex';
             else wrongBtn.style.display = 'none';
 
-            // চার্ট
             setTimeout(() => {
                 const ctx = document.getElementById('resultsChart');
                 if (!ctx) return;
@@ -1989,7 +2025,7 @@
                                 position: 'bottom',
                                 labels: {
                                     color: getComputedStyle(document.documentElement).getPropertyValue('--text-main').trim(),
-                                    font: { family: 'Hind Siliguri', size: 12, weight: '600' }, padding: 10, usePointStyle: true
+                                    font: { family: 'Hind Siliguri', size: 11, weight: '600' }, padding: 8, usePointStyle: true
                                 }
                             }
                         }
@@ -2026,7 +2062,6 @@
                 if (currentQuestions[idx] && currentQuestions[idx].correctAnswer !== ans) wrongIndices.push(parseInt(idx));
             }
             if (wrongIndices.length === 0) { closeResults(); return; }
-            // ভুল প্রশ্ন দিয়ে নতুন সেট
             const wrongQuestions = wrongIndices.map(i => currentQuestions[i]);
             currentQuestions = wrongQuestions;
             originalQuestions = [...wrongQuestions];
@@ -2047,7 +2082,7 @@
         function resetAll() {
             closeMenu();
             if (confirm('আপনি কি নিশ্চিত? সব উত্তর, বুকমার্ক, XP, অ্যাচিভমেন্ট ও অগ্রগতি মুছে যাবে।')) {
-                localStorage.removeItem('mcq_ultimate_v6');
+                localStorage.removeItem('mcq_ultimate_v7');
                 userProfile = { xp: 0, level: 1, totalCorrect: 0, totalWrong: 0, maxStreak: 0, hasPerfect: false, catPlayed: {}, sessions: [], achievements: {} };
                 unlockedAchievements = {};
                 currentCategory = 'all';
@@ -2074,8 +2109,7 @@
             closeMenu();
             const data = {
                 currentCategory, currentQuestionIndex, userAnswers, bookmarks, userProfile, unlockedAchievements,
-                exportedAt: new Date().toISOString(),
-                version: '6.0'
+                exportedAt: new Date().toISOString(), version: '7.0'
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -2149,7 +2183,7 @@
         }, { passive: true });
 
         /* =========================================
-           PWA Service Worker (ইনলাইন)
+           PWA
            ========================================= */
         if ('serviceWorker' in navigator) {
             const swCode = `
